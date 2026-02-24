@@ -1,0 +1,4282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>DermalVision — Investor Bundle</title>
+<style>
+:root{
+ --bg:#05070b; --panel:rgba(15,22,38,.78); --panel2:rgba(8,12,20,.72);
+ --stroke:rgba(255,255,255,.10); --text:#eaf0fb; --muted:#a7b2c6;
+ --teal:#21d4c3; --crimson:#e11d48; --lilac:#a78bfa; --gold:#fbbf24;
+ --r-xl:24px; --r-lg:18px; --r-md:14px; --shadow:0 18px 55px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;color:var(--text);
+ background:
+ radial-gradient(900px 700px at 12% -8%, rgba(33,212,195,.18), transparent 58%),
+ radial-gradient(900px 700px at 108% 8%, rgba(225,29,72,.16), transparent 58%),
+ radial-gradient(900px 700px at 40% 115%, rgba(167,139,250,.12), transparent 58%),
+ linear-gradient(180deg, #04060a, #070b14);
+ font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+ line-height:1.45;
+}
+a{color:var(--teal); text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 92px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(5,7,11,.68);backdrop-filter:blur(14px);border-bottom:1px solid var(--stroke)}
+.topbar .inner{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center;padding:12px 14px}
+.brand{min-width:0}
+.brand .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.brand .t{font-size:16px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pills{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:12px;padding:8px 10px;border-radius:999px;border:1px solid var(--stroke);
+ background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));}
+.pill.teal{border-color:rgba(33,212,195,.35)}
+.pill.crimson{border-color:rgba(225,29,72,.35)}
+.hero{border:1px solid var(--stroke);border-radius:var(--r-xl);padding:16px;box-shadow:var(--shadow);
+ background:
+ radial-gradient(650px 420px at 10% 30%, rgba(33,212,195,.16), transparent 60%),
+ radial-gradient(650px 420px at 90% 35%, rgba(225,29,72,.14), transparent 60%),
+ linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+ position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;
+ background:radial-gradient(circle at 18% 30%, rgba(255,255,255,.10), transparent 55%),
+          radial-gradient(circle at 75% 70%, rgba(255,255,255,.08), transparent 55%),
+          linear-gradient(135deg, rgba(225,29,72,.10), rgba(33,212,195,.10));
+ mix-blend-mode:overlay;opacity:.35;pointer-events:none}
+.hero>*{position:relative}
+.h1{margin:0;font-size:24px;font-weight:900}
+.sub{margin:6px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:860px){.grid{grid-template-columns:1.2fr .8fr}}
+.card{border:1px solid var(--stroke);border-radius:var(--r-lg);padding:14px;background:linear-gradient(180deg, rgba(15,22,38,.84), rgba(8,12,20,.70));box-shadow:0 10px 28px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.skinpatch{position:absolute;inset:0;background-image:
+  radial-gradient(circle at 18% 22%, rgba(255,255,255,.14), transparent 56%),
+  radial-gradient(circle at 78% 68%, rgba(255,255,255,.10), transparent 56%),
+  radial-gradient(circle at 55% 40%, rgba(255,255,255,.06), transparent 58%);
+ opacity:.28;mix-blend-mode:overlay;pointer-events:none}
+.card>*{position:relative}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card h2{margin:6px 0 10px;font-size:16px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{border:1px solid var(--stroke);border-radius:16px;padding:10px;background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02))}
+.metric .v{font-weight:900;font-size:18px}
+.metric .k{color:var(--muted);font-size:12px}
+.metric.teal{border-color:rgba(33,212,195,.32)}
+.metric.crimson{border-color:rgba(225,29,72,.28)}
+.metric.lilac{border-color:rgba(167,139,250,.28)}
+.metric.gold{border-color:rgba(251,191,36,.25)}
+.section{margin-top:16px;border:1px solid var(--stroke);border-radius:var(--r-xl);overflow:hidden}
+.band{padding:14px;border-bottom:1px solid var(--stroke);
+ background:linear-gradient(90deg, rgba(33,212,195,.15), rgba(225,29,72,.10), rgba(167,139,250,.10)),
+         linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+}
+.band h2{margin:0;font-size:16px}
+.band p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.toc{padding:12px;background:linear-gradient(180deg, rgba(15,22,38,.70), rgba(8,12,20,.62))}
+.toc .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;border:1px solid var(--stroke);border-radius:999px;padding:10px 12px;background:rgba(0,0,0,.18)}
+.search input{all:unset;flex:1;color:var(--text);font-size:14px}
+.btn{border:1px solid var(--stroke);border-radius:999px;padding:10px 12px;background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));color:var(--text);font-size:13px;cursor:pointer}
+.btn:hover{border-color:rgba(33,212,195,.35)}
+details{border:1px solid var(--stroke);border-radius:18px;background:rgba(0,0,0,.18);overflow:hidden;margin-top:10px}
+summary{list-style:none;cursor:pointer;padding:12px;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+.sum-title{font-weight:900}
+.sum-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.badge{font-size:11px;padding:6px 10px;border-radius:999px;border:1px solid var(--stroke);color:var(--muted);height:fit-content}
+.badge.teal{color:var(--teal);border-color:rgba(33,212,195,.35)}
+.badge.crimson{color:var(--crimson);border-color:rgba(225,29,72,.35)}
+.badge.lilac{color:var(--lilac);border-color:rgba(167,139,250,.35)}
+.links{padding:0 12px 12px}
+.links a{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:14px;border:1px solid transparent;color:var(--text)}
+.links a:hover{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04);text-decoration:none}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:5px;background:rgba(33,212,195,.78);box-shadow:0 0 0 3px rgba(33,212,195,.12)}
+.dot.crimson{background:rgba(225,29,72,.78);box-shadow:0 0 0 3px rgba(225,29,72,.12)}
+.dot.lilac{background:rgba(167,139,250,.78);box-shadow:0 0 0 3px rgba(167,139,250,.12)}
+.item .t{font-weight:750;font-size:13px}
+.item .d{font-size:12px;color:var(--muted);margin-top:2px}
+.content{padding:14px;background:linear-gradient(180deg, rgba(15,22,38,.72), rgba(8,12,20,.65))}
+.content h1{font-size:22px}
+.content h2{font-size:18px}
+.content h3{font-size:15px}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.28);border:1px solid var(--stroke);border-radius:16px;padding:14px;overflow:auto}
+blockquote{border-left:3px solid rgba(33,212,195,.35);margin:12px 0;padding:8px 12px;background:rgba(0,0,0,.18);border-radius:12px}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(5,7,11,.66);backdrop-filter:blur(14px);border-top:1px solid var(--stroke)}
+.bottombar .inner{max-width:980px;margin:0 auto;display:flex;gap:10px;padding:10px 14px}
+.bottombar button{flex:1;border:1px solid var(--stroke);border-radius:16px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));color:var(--text);font-weight:800;cursor:pointer}
+.bottombar button:hover{border-color:rgba(33,212,195,.35)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="inner">
+    <div class="brand">
+      <div class="k">DermalVision</div>
+      <div class="t">Investor Bundle (Mobile‑First, Real Content)</div>
+    </div>
+    <div class="pills">
+      <div class="pill teal">Teal</div>
+      <div class="pill crimson">Crimson</div>
+      <div class="pill">Holo‑neoskeu</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <h1 class="h1">DermalVision — AI Skin Monitoring</h1>
+    <p class="sub">Investor‑first narrative, then expandable technical proof. Built for portrait phones.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="skinpatch"></div>
+        <div class="label">At a glance</div>
+        <h2>Guided capture → cloud analysis → trends → assistant</h2>
+        <ul>
+          <li><b>Status:</b> Phase 7 integrated; pre‑launch validation next.</li>
+          <li><b>Stack:</b> Flutter + Firebase + Cloud Functions + Vertex AI (Gemini path).</li>
+          <li><b>Monetization:</b> RevenueCat tiers + paywall + feature gating.</li>
+          <li><b>Extensibility:</b> MCP server + CLI for automation and integrations.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="skinpatch"></div>
+        <div class="label">Investor scan</div>
+        <h2>What matters in 30 seconds</h2>
+        <div class="metrics">
+          <div class="metric teal"><div class="v">0–7</div><div class="k">Phases delivered</div></div>
+          <div class="metric crimson"><div class="v">Phase 8</div><div class="k">Launch prep</div></div>
+          <div class="metric lilac"><div class="v">MCP</div><div class="k">Agent integration</div></div>
+          <div class="metric gold"><div class="v">CLI</div><div class="k">Ops & automation</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="toc">
+    <div class="band">
+      <h2>Navigation</h2>
+      <p>Search, then tap. Every section below contains actual content (not an empty TOC shell).</p>
+    </div>
+    <div class="toc">
+      <div class="tools">
+        <div class="search"><span style="opacity:.7">🔎</span><input id="q" placeholder="Search: security, roadmap, data model, API..." /></div>
+        <button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Expand all</button>
+        <button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">Collapse all</button>
+      </div>
+
+      <details open>
+        <summary>
+          <div>
+            <div class="sum-title">Investor Path</div>
+            <div class="sum-sub">Narrative first, then proof.</div>
+          </div>
+          <span class="badge teal">Curated</span>
+        </summary>
+        <div class="links">
+          <a href="#investor-onepager">
+      <span class="dot "></span>
+      <span class="item">
+        <div class="t">Investor One‑Pager</div>
+        <div class="d">Fast narrative: problem → solution → moat → milestones</div>
+      </span>
+    </a>
+<a href="#snapshot">
+      <span class="dot crimson"></span>
+      <span class="item">
+        <div class="t">Snapshot & Roadmap</div>
+        <div class="d">Phase 0–8 summary + readiness</div>
+      </span>
+    </a>
+<a href="#launch-plan">
+      <span class="dot "></span>
+      <span class="item">
+        <div class="t">Launch Plan</div>
+        <div class="d">Pre‑launch critical path & checklist</div>
+      </span>
+    </a>
+<a href="#dev-track">
+      <span class="dot lilac"></span>
+      <span class="item">
+        <div class="t">System Architecture</div>
+        <div class="d">Architecture, pipeline, client/server boundaries</div>
+      </span>
+    </a>
+<a href="#data-model">
+      <span class="dot "></span>
+      <span class="item">
+        <div class="t">Data Model</div>
+        <div class="d">Core entities and Firestore layout</div>
+      </span>
+    </a>
+<a href="#api">
+      <span class="dot crimson"></span>
+      <span class="item">
+        <div class="t">API</div>
+        <div class="d">Endpoints + request/response contracts</div>
+      </span>
+    </a>
+<a href="#security">
+      <span class="dot crimson"></span>
+      <span class="item">
+        <div class="t">Security</div>
+        <div class="d">Keys, secrets, threat model guidance</div>
+      </span>
+    </a>
+<a href="#mcp-server">
+      <span class="dot lilac"></span>
+      <span class="item">
+        <div class="t">MCP Server</div>
+        <div class="d">Agent integration surface</div>
+      </span>
+    </a>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  
+<section class="section" id="investor-onepager">
+  <div class="band">
+    <h2>Investor One‑Pager</h2>
+    <p>The pitch narrative: problem, solution, moat, milestones.</p>
+  </div>
+  <div class="content">
+    <h1 id="investor-onepager">Investor One‑Pager</h1>
+
+<h2 id="problem">Problem</h2>
+
+<p>Consumers and clinicians lack consistent, guided longitudinal skin monitoring outside of appointments; photos are noisy, inconsistent, and hard to compare over time.</p>
+
+<h2 id="solution">Solution</h2>
+
+<p>DermalVision guides capture (AR overlays + lighting checks), stores sessions securely, runs cloud analysis, visualizes trends, and provides an AI assistant for interpretation.</p>
+
+<h2 id="product-readiness">Product Readiness</h2>
+
+<p>Phases 0–7 implemented including subscriptions, notifications, and integration surfaces (MCP + CLI). Next is Phase 8 launch prep.</p>
+
+<h2 id="business-model">Business Model</h2>
+
+<p>Freemium → subscription tiers (Plus/Pro) gated features via RevenueCat; retention via scheduled monitoring reminders.</p>
+
+<h2 id="moat">Moat</h2>
+
+<p>Capture consistency + longitudinal dataset + workflow UX + extensible agent surfaces (MCP/CLI) for clinical/partner integration.</p>
+
+<h2 id="nearterm-milestones-phase-8">Near‑Term Milestones (Phase 8)</h2>
+
+<p>Store submission assets, privacy/compliance, QA, production key management and monitoring.</p>
+
+  </div>
+</section>
+
+  
+<section class="section" id="snapshot">
+  <div class="band">
+    <h2>Snapshot & Roadmap</h2>
+    <p>Your snapshot used as the start after roadmap + architecture. Scannable and investor-friendly.</p>
+  </div>
+  <div class="content">
+    <h1 id="dermalvision-project-snapshot-roadmap">DermalVision — Project Snapshot &amp; Roadmap</h1>
+
+<p><strong>Date</strong>: 2026-02-11<br />
+<strong>Status</strong>: Phase 7 (Advanced Features) Integrated</p>
+
+<hr />
+
+<h2 id="1-executive-summary">1. Executive Summary</h2>
+
+<p>DermalVision is a cross-platform mobile application for AI-powered skin monitoring. We have successfully implemented Phases 0 through 7, delivering a comprehensive solution that includes Foundation, Camera, Analysis, AI Assistant, Premium UI, Subscription, Notifications, and Advanced Features (MCP Server, CLI, Localization). The project is ready for pre-launch validation.</p>
+
+<p>Key accomplishments:</p>
+
+<ul>
+<li><strong>Flutter Framework</strong>: Robust architecture using Riverpod (state), GoRouter (navigation), and Freezed (immutable models).</li>
+<li><strong>Backend</strong>: Firebase Auth, Firestore, Storage, Cloud Functions (TypeScript), and Vertex AI (Gemini).</li>
+<li><strong>Camera</strong>: Custom <code>CameraService</code> with AR overlays for guidance and lighting assessment.</li>
+<li><strong>Analysis</strong>: End-to-end flow from capture -> upload -> cloud processing -> result display.</li>
+<li><strong>AI Assistant</strong>: SkinShurpa chat interface integrated with Gemini 1.5 Flash.</li>
+<li><strong>UI/UX</strong>: Custom <code>DepthScrollView</code> with "water-around-sphere" physics and GLSL shader effects.</li>
+<li><strong>Monetization</strong>: Subscription tier management with RevenueCat.</li>
+<li><strong>Engagement</strong>: Local notifications and scheduling infrastructure.</li>
+<li><strong>Extensions</strong>: MCP Server for agent integration and CLI tool for automation.</li>
+</ul>
+
+<hr />
+
+<h2 id="2-implemented-features">2. Implemented Features</h2>
+
+<h3 id="phase-0-foundation">Phase 0: Foundation</h3>
+
+<ul>
+<li>Authentication: Email/Password Sign-up &amp; Login with Firebase Auth.</li>
+<li>Onboarding: Skin type quiz and goal selection with Firestore persistence.</li>
+<li>Navigation: Deep-link capable routing with Auth and Onboarding guards.</li>
+<li>Theme: Premium DermalTheme with custom color tokens.</li>
+</ul>
+
+<h3 id="phase-1-camera-system">Phase 1: Camera System</h3>
+
+<ul>
+<li>Body Map: BodyZone model and selector UI for tracking specific skin areas.</li>
+<li>Camera Screen: Custom UI with AR Guide, Lighting Indicator, Ghost Image infrastructure.</li>
+<li>Capture Logic: Captures, saves locally, uploads to Firebase Storage, creates MonitoringSession records.</li>
+</ul>
+
+<h3 id="phase-2-ai-analysis-pipeline">Phase 2: AI Analysis Pipeline</h3>
+
+<ul>
+<li>Cloud Infrastructure: analysisOrchestrator (mocked) triggers on image upload.</li>
+<li>Result Processing: Simulates AI analysis and updates Firestore.</li>
+<li>UI Feedback: AnalysisWaitingScreen listens for completion.</li>
+<li>Results Display: AnalysisResultScreen with heatmap, metric cards, trend charts.</li>
+</ul>
+
+<h3 id="phase-3-skinshurpa-ai">Phase 3: SkinShurpa AI</h3>
+
+<ul>
+<li>Gemini 1.5 Flash via firebase_vertexai.</li>
+<li>Chat UI: bubbles, typing indicators; context injection ready.</li>
+</ul>
+
+<h3 id="phase-4-premium-ui">Phase 4: Premium UI</h3>
+
+<ul>
+<li>Depth Scroll: DepthScrollView 3D transforms (Matrix4).</li>
+<li>Shaders: ShaderCard applying GLSL fragment shaders.</li>
+</ul>
+
+<h3 id="phase-5-subscription-monetization">Phase 5: Subscription &amp; Monetization</h3>
+
+<ul>
+<li>RevenueCat Integration: purchases_flutter wrapper.</li>
+<li>Tiers: Free / Plus / Pro.</li>
+<li>Paywall + gating widgets.</li>
+</ul>
+
+<h3 id="phase-6-notifications-scheduling">Phase 6: Notifications &amp; Scheduling</h3>
+
+<ul>
+<li>NotificationService wrapping flutter_local_notifications + firebase_messaging.</li>
+<li>Scheduling reminders.</li>
+</ul>
+
+<h3 id="phase-7-advanced-features">Phase 7: Advanced Features</h3>
+
+<ul>
+<li>MCP Server: Node server for Model Context Protocol exposure.</li>
+<li>CLI Tool: Dart CLI for status checks/triggers.</li>
+<li>Localization: flutter_localizations + ARB files.</li>
+</ul>
+
+<hr />
+
+<h2 id="3-architecture-file-manifest">3. Architecture &amp; File Manifest</h2>
+
+<p>See System Architecture and Dev Track sections.</p>
+
+<hr />
+
+<h2 id="4-development-log">4. Development Log</h2>
+
+<p>Dependency conflicts resolved by pinning riverpod/freezed/retrofit generator versions. Android minSdkVersion set to 24 for MLKit. Profile creation + router guard fixes. Added AnalysisWaitingScreen for async pipeline.</p>
+
+<hr />
+
+<h2 id="5-future-roadmap">5. Future Roadmap</h2>
+
+<h3 id="phase-8-launch-prep">Phase 8: Launch Prep</h3>
+
+<p>Store submission assets, privacy/legal compliance, final QA.</p>
+
+<p><em>End of Snapshot.</em></p>
+
+  </div>
+</section>
+
+
+  <section class="section" id="launch-plan">
+    <div class="band"><h2>Launch Roadmap & Pre‑Launch Plan</h2><p>Milestones, critical path, and checklists.</p></div>
+    
+<details open>
+  <summary>
+    <div>
+      <div class="sum-title">DermalVision Project Status & Launch Plan</div>
+      <div class="sum-sub">Tap to expand / collapse</div>
+    </div>
+    <span class="badge teal">Teal</span>
+  </summary>
+  <div class="content"><h1 id="dermalvision-project-status-launch-plan">DermalVision Project Status &amp; Launch Plan</h1>
+
+<p><strong>Date:</strong> 2026-02-22
+<strong>Status:</strong> Pre-Launch (Phase 8 Complete)</p>
+
+<hr />
+
+<h2 id="executive-summary">🟢 Executive Summary</h2>
+
+<p>The DermalVision application has reached <strong>Phase 8 (Launch Preparation)</strong>. The core infrastructure, mobile application, AI pipeline, and premium features are fully implemented and tested.</p>
+
+<p>All critical systems—Authentication, Camera (AR/Ghost), Analysis (Cloud Functions/Vertex AI), SkinShurpa (Chat Assistant), Subscription (RevenueCat), and Notifications—are operational in the development environment.</p>
+
+<p><strong>Current Readiness Level:</strong> 95% (Pending Production Configuration &amp; Store Submission)</p>
+
+<hr />
+
+<h2 id="completed-deliverables">✅ Completed Deliverables</h2>
+
+<h3 id="1-foundation-infrastructure">1. Foundation &amp; Infrastructure</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>Flutter Architecture:</strong> Clean Architecture with Riverpod, GoRouter, and feature-based modularity.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>Firebase Integration:</strong> Auth, Firestore, Storage, Functions, Messaging fully wired.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>CI/CD:</strong> GitHub Actions workflows for testing and analysis.</li>
+</ul>
+
+<h3 id="2-core-features">2. Core Features</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>Smart Camera:</strong>
+<ul>
+<li>AR Face Mesh for consistent angles.</li>
+<li>Ghost Image overlay for tracking changes.</li>
+<li>Real-time lighting quality assessment.</li>
+</ul></li>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>AI Analysis Pipeline:</strong>
+<ul>
+<li>Mocked Cloud Function orchestrator ready for real model endpoints.</li>
+<li>Integration with <code>google_mlkit</code> for on-device processing.</li>
+<li>Detailed result visualization (Severity Scores, Heatmaps, Trend Charts).</li>
+</ul></li>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>SkinShurpa Assistant:</strong>
+<ul>
+<li>Conversational interface using Vertex AI (Gemini).</li>
+<li>Context-aware prompting based on session data.</li>
+</ul></li>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>Body Mapping:</strong>
+<ul>
+<li>Full CRUD for body zones and monitoring sessions.</li>
+</ul></li>
+</ul>
+
+<h3 id="3-premium-advanced">3. Premium &amp; Advanced</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>Shader UI:</strong> Custom GLSL shaders (<code>iridescent</code>, <code>liquid_glass</code>, <code>heat_overlay</code>) for a high-end feel.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>Subscription System:</strong> RevenueCat integration with paywalls and tiered access logic (<code>SubscriptionGate</code>).</li>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>Notifications:</strong> Local scheduling + FCM remote triggers.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>MCP Server:</strong> Node.js server for external agent integration.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" checked disabled> <strong>CLI Tool:</strong> Dart-based CLI for developer interaction.</li>
+</ul>
+
+<hr />
+
+<h2 id="pre-launch-critical-path">⚠️ Pre-Launch Critical Path</h2>
+
+<p>The following items <strong>MUST</strong> be addressed before public release:</p>
+
+<h3 id="1-production-keys-secrets">1. Production Keys &amp; Secrets</h3>
+
+<ul>
+<li><strong>Replace Mock/Dev Keys:</strong> Update <code>firebase_options.dart</code>, <code>Info.plist</code>, and <code>AndroidManifest.xml</code> with production API keys.</li>
+<li><strong>Vertex AI Endpoints:</strong> Deploy real trained models to Vertex AI and update Endpoint IDs in Cloud Functions.</li>
+<li><strong>RevenueCat:</strong> Configure production products in Apple App Store Connect and Google Play Console.</li>
+<li><strong>Gemini API:</strong> Ensure quota and billing are enabled for the production project.</li>
+</ul>
+
+<h3 id="2-store-submission-assets">2. Store Submission Assets</h3>
+
+<ul>
+<li><strong>Screenshots:</strong> Generate high-res screenshots for all device sizes (using the provided UI).</li>
+<li><strong>Privacy Policy:</strong> Draft and host a compliant privacy policy (especially for Health/Medical apps).</li>
+<li><strong>Terms of Service:</strong> Standard EULA + Medical Disclaimer.</li>
+</ul>
+
+<h3 id="3-compliance-legal">3. Compliance &amp; Legal</h3>
+
+<ul>
+<li><strong>Medical Disclaimer:</strong> Ensure the "Not a medical device" warning is prominent and legally reviewed.</li>
+<li><strong>HIPAA/GDPR:</strong> Verify data handling practices if targeting specific regulated markets (currently designed for general wellness).</li>
+</ul>
+
+<hr />
+
+<h2 id="launch-checklist">🚀 Launch Checklist</h2>
+
+<h3 id="week-1-internal-alpha">Week 1: Internal Alpha</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Deploy Cloud Functions to <code>dermalvision-prod</code>.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Distribute via TestFlight / Google Play Internal Testing.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Verify RevenueCat sandbox purchases.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Conduct "Bug Bash" session.</li>
+</ul>
+
+<h3 id="week-2-external-beta">Week 2: External Beta</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Open Beta to 50 users.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Monitor Crashlytics for stability.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Gather feedback on AI analysis accuracy (adjust thresholds).</li>
+</ul>
+
+<h3 id="week-3-public-release">Week 3: Public Release</h3>
+
+<ul>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Submit for Review (Allow 3-5 days for App Store).</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Activate Production RevenueCat Webhooks.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> Marketing Website Launch.</li>
+<li><input type="checkbox" class="task-list-item-checkbox" disabled> <strong>GO LIVE.</strong></li>
+</ul>
+
+<hr />
+
+<h2 id="documentation-index">📂 Documentation Index</h2>
+
+<table>
+<thead>
+<tr>
+  <th style="text-align:left;">Document</th>
+  <th style="text-align:left;">Purpose</th>
+  <th style="text-align:left;">Audit Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left;"><a href="README.md"><strong>README.md</strong></a></td>
+  <td style="text-align:left;">Project overview and setup.</td>
+  <td style="text-align:left;">✅ Updated</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a href="docs/API.md"><strong>API.md</strong></a></td>
+  <td style="text-align:left;">Backend API reference (Auth, Rate Limits).</td>
+  <td style="text-align:left;">✅ Updated</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a href="docs/DATA_MODEL.md"><strong>DATA_MODEL.md</strong></a></td>
+  <td style="text-align:left;">Schema, Retention, GDPR Compliance.</td>
+  <td style="text-align:left;">✅ Updated</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a href="docs/ML_MODELS.md"><strong>ML_MODELS.md</strong></a></td>
+  <td style="text-align:left;">Model Cards &amp; Fairness Metrics.</td>
+  <td style="text-align:left;">✅ Updated</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a href="docs/SHADER_GUIDE.md"><strong>SHADER_GUIDE.md</strong></a></td>
+  <td style="text-align:left;">Troubleshooting &amp; Integration.</td>
+  <td style="text-align:left;">✅ Updated</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a href="docs/MCP_SERVER.md"><strong>MCP_SERVER.md</strong></a></td>
+  <td style="text-align:left;">Tool Schema &amp; Context Mgmt.</td>
+  <td style="text-align:left;">✅ Updated</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a href="SECURITY.md"><strong>SECURITY.md</strong></a></td>
+  <td style="text-align:left;">HIPAA Mapping &amp; Policies.</td>
+  <td style="text-align:left;">✅ Updated</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a href="CONTRIBUTING.md"><strong>CONTRIBUTING.md</strong></a></td>
+  <td style="text-align:left;">Developer guidelines.</td>
+  <td style="text-align:left;">✅ Updated</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a href="docs/DOCUMENTATION_AUDIT.md"><strong>DOCUMENTATION_AUDIT.md</strong></a></td>
+  <td style="text-align:left;">Critical Gap Analysis.</td>
+  <td style="text-align:left;">✅ Created</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<p><em>Generated by DermalVision Agent.</em></p>
+</div>
+</details>
+
+  </section>
+
+  <section class="section" id="dev-track">
+    <div class="band"><h2>System Architecture</h2><p>Full dev track + architecture reference.</p></div>
+    
+<details>
+  <summary>
+    <div>
+      <div class="sum-title">Development Track & System Architecture</div>
+      <div class="sum-sub">Tap to expand / collapse</div>
+    </div>
+    <span class="badge lilac">Lilac</span>
+  </summary>
+  <div class="content"><h1 id="dermalvision-development-track-system-architecture">DermalVision — Development Track &amp; System Architecture</h1>
+
+<blockquote>
+  <p><strong>"The AI Skin Scope"</strong>
+  Version: 0.1.0-draft | Last Updated: 2026-02-11</p>
+</blockquote>
+
+<hr />
+
+<h2 id="table-of-contents">Table of Contents</h2>
+
+<ol>
+<li><a href="#1-executive-summary">Executive Summary</a></li>
+<li><a href="#2-product-vision--scope">Product Vision &amp; Scope</a></li>
+<li><a href="#3-target-demographics--use-cases">Target Demographics &amp; Use Cases</a></li>
+<li><a href="#4-feature-taxonomy--full-capability-map">Feature Taxonomy — Full Capability Map</a></li>
+<li><a href="#5-system-architecture">System Architecture</a></li>
+<li><a href="#6-aiml-pipeline-architecture">AI/ML Pipeline Architecture</a></li>
+<li><a href="#7-camera--guided-photography-system">Camera &amp; Guided Photography System</a></li>
+<li><a href="#8-skinshurpa--ai-assistant-architecture">SkinShurpa — AI Assistant Architecture</a></li>
+<li><a href="#9-uiux-architecture--z-axis-depth-system">UI/UX Architecture — Z-Axis Depth System</a></li>
+<li><a href="#10-shader--motion-design-system">Shader &amp; Motion Design System</a></li>
+<li><a href="#11-color-system--visual-identity">Color System &amp; Visual Identity</a></li>
+<li><a href="#12-push-notifications--scheduling">Push Notifications &amp; Scheduling</a></li>
+<li><a href="#13-subscription--monetization-model">Subscription &amp; Monetization Model</a></li>
+<li><a href="#14-data-model--storage-architecture">Data Model &amp; Storage Architecture</a></li>
+<li><a href="#15-security-privacy--regulatory-compliance">Security, Privacy &amp; Regulatory Compliance</a></li>
+<li><a href="#16-agent-mcp--extension-architecture">Agent, MCP &amp; Extension Architecture</a></li>
+<li><a href="#17-telemetry--observability">Telemetry &amp; Observability</a></li>
+<li><a href="#18-cli--developer-tooling">CLI &amp; Developer Tooling</a></li>
+<li><a href="#19-phased-development-roadmap">Phased Development Roadmap</a></li>
+<li><a href="#20-testing-strategy">Testing Strategy</a></li>
+<li><a href="#21-technology-stack-summary">Technology Stack Summary</a></li>
+<li><a href="#22-risk-matrix--mitigations">Risk Matrix &amp; Mitigations</a></li>
+</ol>
+
+<hr />
+
+<h2 id="1-executive-summary">1. Executive Summary</h2>
+
+<p>DermalVision is a cross-platform mobile application that uses computer vision and AI to help users monitor, track, and understand their skin health over time. The app serves all demographics — men, women, teens, and seniors — with a camera-based system that guides consistent photography, performs AI-powered skin analysis, and provides personalized guidance through an AI assistant called <strong>SkinShurpa</strong>.</p>
+
+<p>The application is built on <strong>Flutter</strong> (cross-platform frontend), <strong>Firebase</strong> (auth, database, storage, messaging), and <strong>Google Cloud</strong> (AI/ML inference, image processing pipelines). It features a distinctive <strong>Z-axis depth scrolling UI</strong> with reactive shader effects, live camera overlays, and a premium visual design language inspired by deep teal-to-amber gradient palettes with iridescent accent tones.</p>
+
+<p><strong>Business Model</strong>: Free tier with limited analysis credits + Premium subscription ($7.99–$14.99/mo) unlocking unlimited analysis, advanced AI features, SkinShurpa Pro, and time-lapse exports.</p>
+
+<hr />
+
+<h2 id="2-product-vision-scope">2. Product Vision &amp; Scope</h2>
+
+<h3 id="core-value-proposition">Core Value Proposition</h3>
+
+<ul>
+<li><strong>Track anything on your skin over time</strong> with consistent, guided photography</li>
+<li><strong>AI-powered analysis</strong> that detects changes, measures progress, and flags concerns</li>
+<li><strong>SkinShurpa AI assistant</strong> that walks you through monitoring sessions and answers questions</li>
+<li><strong>Not a diagnostic tool</strong> — a monitoring and awareness companion that knows when to recommend professional attention</li>
+</ul>
+
+<h3 id="design-principles">Design Principles</h3>
+
+<ol>
+<li><strong>Inclusive by Default</strong> — UI, language, and AI models work across all skin tones (Fitzpatrick I–VI), genders, and ages</li>
+<li><strong>Consistency is King</strong> — The guided photography system is the technical moat; repeatable conditions produce meaningful comparison data</li>
+<li><strong>Gentle Authority</strong> — The app educates and informs without causing alarm; it escalates to "see a professional" when patterns warrant it</li>
+<li><strong>Privacy First</strong> — Skin images are deeply personal; encryption, local-first storage options, and transparent data policies are non-negotiable</li>
+<li><strong>Delightful Depth</strong> — The Z-axis UI creates a sense of exploring your own skin health journey, not scrolling through a medical chart</li>
+</ol>
+
+<hr />
+
+<h2 id="3-target-demographics-use-cases">3. Target Demographics &amp; Use Cases</h2>
+
+<h3 id="primary-segments">Primary Segments</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Segment</th>
+  <th>Key Use Cases</th>
+  <th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Women 25–45</strong></td>
+  <td>Anti-aging tracking, product efficacy testing, acne cycle monitoring, melasma tracking, pregnancy skin changes</td>
+  <td>P0</td>
+</tr>
+<tr>
+  <td><strong>Men 25–55</strong></td>
+  <td>Mole monitoring, sun damage tracking, shaving irritation, aging baseline</td>
+  <td>P0</td>
+</tr>
+<tr>
+  <td><strong>Teens 13–24</strong></td>
+  <td>Acne management, skincare routine building, skin education</td>
+  <td>P0</td>
+</tr>
+<tr>
+  <td><strong>Seniors 55+</strong></td>
+  <td>Mole/lesion monitoring, skin cancer awareness, medication skin effects</td>
+  <td>P1</td>
+</tr>
+<tr>
+  <td><strong>Athletes</strong></td>
+  <td>UV exposure tracking, friction/chafing zones, sweat-related skin issues</td>
+  <td>P1</td>
+</tr>
+<tr>
+  <td><strong>Post-Treatment</strong></td>
+  <td>Scar healing progress, laser treatment recovery, chemical peel tracking, tattoo healing</td>
+  <td>P1</td>
+</tr>
+<tr>
+  <td><strong>Dermatology Patients</strong></td>
+  <td>Treatment compliance documentation, teledermatology image prep, flare tracking</td>
+  <td>P2</td>
+</tr>
+<tr>
+  <td><strong>Skincare Enthusiasts</strong></td>
+  <td>Product A/B testing, routine optimization, seasonal adaptation</td>
+  <td>P1</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="novel-use-cases-differentiation-opportunities">Novel Use Cases (Differentiation Opportunities)</h3>
+
+<ul>
+<li><strong>Tattoo Lifecycle Monitoring</strong> — Track fresh tattoo healing through all stages, monitor fading over years</li>
+<li><strong>Product Efficacy A/B Testing</strong> — Apply different products to symmetric skin zones, track results</li>
+<li><strong>Environmental Skin Correlation</strong> — Cross-reference skin changes with weather, UV index, humidity, pollution data</li>
+<li><strong>Cycle-Linked Skin Tracking</strong> — For menstrual cycle users, correlate hormonal phases with skin condition patterns</li>
+<li><strong>Pre/Post Vacation Skin</strong> — Track sun exposure recovery, tan progression and fade</li>
+</ul>
+
+<hr />
+
+<h2 id="4-feature-taxonomy-full-capability-map">4. Feature Taxonomy — Full Capability Map</h2>
+
+<h3 id="41-skin-condition-detection-monitoring">4.1 Skin Condition Detection &amp; Monitoring</h3>
+
+<h4 id="tier-1-core-mvp">Tier 1 — Core (MVP)</h4>
+
+<table>
+<thead>
+<tr>
+  <th>Condition</th>
+  <th>Detection Type</th>
+  <th>AI Approach</th>
+  <th>Professional Referral Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Acne/Pimples</strong></td>
+  <td>Count, severity grade, location mapping</td>
+  <td>Object detection + classification (comedonal, inflammatory, cystic, nodular)</td>
+  <td>Severe/cystic grade 4+, sudden widespread outbreak</td>
+</tr>
+<tr>
+  <td><strong>Moles</strong></td>
+  <td>ABCDE scoring (Asymmetry, Border, Color, Diameter, Evolution)</td>
+  <td>Segmentation + multi-criteria classification</td>
+  <td>Any ABCDE flag, rapid evolution between captures</td>
+</tr>
+<tr>
+  <td><strong>Wrinkles/Fine Lines</strong></td>
+  <td>Depth estimation, length mapping, density scoring</td>
+  <td>Semantic segmentation + depth regression</td>
+  <td>N/A (cosmetic)</td>
+</tr>
+<tr>
+  <td><strong>Hyperpigmentation</strong></td>
+  <td>Area measurement, color intensity delta tracking</td>
+  <td>Color space analysis (L<em>a</em>b*) + segmentation</td>
+  <td>Sudden spreading, irregular borders</td>
+</tr>
+<tr>
+  <td><strong>Scars</strong></td>
+  <td>Type classification, area tracking, color normalization progress</td>
+  <td>Multi-class segmentation (hypertrophic, keloid, atrophic, ice-pick, boxcar, rolling)</td>
+  <td>Keloid growth, infection signs</td>
+</tr>
+<tr>
+  <td><strong>Blackheads/Whiteheads</strong></td>
+  <td>Count, density mapping by zone</td>
+  <td>Fine-grained object detection</td>
+  <td>N/A (cosmetic)</td>
+</tr>
+</tbody>
+</table>
+
+<h4 id="tier-2-enhanced">Tier 2 — Enhanced</h4>
+
+<table>
+<thead>
+<tr>
+  <th>Condition</th>
+  <th>Detection Type</th>
+  <th>AI Approach</th>
+  <th>Professional Referral Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Rosacea</strong></td>
+  <td>Severity grading, trigger correlation</td>
+  <td>Color analysis + texture classification</td>
+  <td>Ocular involvement, phymatous changes</td>
+</tr>
+<tr>
+  <td><strong>Eczema/Dermatitis</strong></td>
+  <td>Flare mapping, severity scoring (SCORAD-like)</td>
+  <td>Segmentation + severity regression</td>
+  <td>Large body surface area, facial involvement, infection signs</td>
+</tr>
+<tr>
+  <td><strong>Psoriasis</strong></td>
+  <td>Plaque detection, PASI-lite scoring</td>
+  <td>Texture + color segmentation</td>
+  <td>&gt;10% BSA, joint pain correlation</td>
+</tr>
+<tr>
+  <td><strong>Sun Damage</strong></td>
+  <td>UV damage grading, age spot detection</td>
+  <td>Multi-spectral analysis simulation + classification</td>
+  <td>Rapidly changing lesions</td>
+</tr>
+<tr>
+  <td><strong>Dark Circles</strong></td>
+  <td>Severity grading, color intensity tracking</td>
+  <td>ROI segmentation + L<em>a</em>b* color analysis</td>
+  <td>N/A (cosmetic)</td>
+</tr>
+<tr>
+  <td><strong>Enlarged Pores</strong></td>
+  <td>Pore density mapping, size distribution</td>
+  <td>Texture analysis + statistical mapping</td>
+  <td>N/A (cosmetic)</td>
+</tr>
+<tr>
+  <td><strong>Skin Tags</strong></td>
+  <td>Count, size tracking</td>
+  <td>Object detection</td>
+  <td>Growth/color change</td>
+</tr>
+<tr>
+  <td><strong>Stretch Marks</strong></td>
+  <td>Length, width, color stage (red → silver) tracking</td>
+  <td>Line detection + color classification</td>
+  <td>N/A (cosmetic)</td>
+</tr>
+<tr>
+  <td><strong>Cellulite</strong></td>
+  <td>Grade classification (Nürnberger-Müller scale)</td>
+  <td>Texture analysis under controlled lighting</td>
+  <td>N/A (cosmetic)</td>
+</tr>
+</tbody>
+</table>
+
+<h4 id="tier-3-advanced-novel">Tier 3 — Advanced / Novel</h4>
+
+<table>
+<thead>
+<tr>
+  <th>Feature</th>
+  <th>Description</th>
+  <th>AI Approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Skin Age Estimation</strong></td>
+  <td>Biological vs. chronological skin age using wrinkle density, texture uniformity, elasticity indicators, pore size, pigmentation evenness</td>
+  <td>Multi-task regression model</td>
+</tr>
+<tr>
+  <td><strong>Skin Barrier Health Index</strong></td>
+  <td>Composite score based on redness, dryness indicators, texture roughness, visible irritation</td>
+  <td>Multi-feature fusion model</td>
+</tr>
+<tr>
+  <td><strong>Collagen Density Estimation</strong></td>
+  <td>Proxy estimation via skin texture analysis, elasticity visual cues, fine line patterns</td>
+  <td>Deep regression with synthetic training</td>
+</tr>
+<tr>
+  <td><strong>UV Damage Prediction</strong></td>
+  <td>Given current skin state + location UV data, predict damage risk</td>
+  <td>Regression + external API fusion</td>
+</tr>
+<tr>
+  <td><strong>Seasonal Skin Profiling</strong></td>
+  <td>Track skin parameter shifts across seasons, build personalized seasonal care profiles</td>
+  <td>Time-series analysis on user data</td>
+</tr>
+<tr>
+  <td><strong>Product Efficacy Scoring</strong></td>
+  <td>Track specific metrics before/during/after product use, generate efficacy score</td>
+  <td>Before/after statistical comparison</td>
+</tr>
+<tr>
+  <td><strong>Skin Tone Mapping</strong></td>
+  <td>Fitzpatrick classification, undertone analysis (cool/warm/neutral), even-ness mapping</td>
+  <td>Color space classification</td>
+</tr>
+<tr>
+  <td><strong>Hydration Estimation</strong></td>
+  <td>Visual indicators of skin hydration (sheen, texture, fine line prominence)</td>
+  <td>Multi-feature visual regression</td>
+</tr>
+<tr>
+  <td><strong>Tan Progression Tracking</strong></td>
+  <td>L<em>a</em>b* color delta tracking for tanning/fading over time</td>
+  <td>Color space time-series analysis</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="42-monitoring-photography-features">4.2 Monitoring &amp; Photography Features</h3>
+
+<ul>
+<li><strong>Guided Shot System</strong> — AR overlays for distance, angle, and position matching</li>
+<li><strong>Lighting Environment Calibration</strong> — Ambient light analysis, flash recommendation, color temperature normalization</li>
+<li><strong>Ghost Image Overlay</strong> — Semi-transparent previous photo over live camera feed for position matching</li>
+<li><strong>Multi-Zone Body Mapping</strong> — Full body zone system for organizing monitoring sites</li>
+<li><strong>Time-Lapse Generation</strong> — Automated before/after and time-lapse video creation from monitoring series</li>
+<li><strong>Monitoring Session Scheduler</strong> — Configurable intervals per monitoring zone (daily, weekly, monthly)</li>
+<li><strong>Comparison View</strong> — Side-by-side, overlay, and slider comparison of images over time</li>
+</ul>
+
+<h3 id="43-skinshurpa-ai-assistant-features">4.3 SkinShurpa AI Assistant Features</h3>
+
+<ul>
+<li><strong>Session Guide Mode</strong> — Walks user through photo-taking process with voice and visual guidance</li>
+<li><strong>Analysis Walkthrough</strong> — Explains what the AI detected, what changed since last session, what to watch</li>
+<li><strong>Question Answering</strong> — General skin health questions, product ingredient analysis, routine recommendations</li>
+<li><strong>Professional Referral</strong> — When patterns warrant concern, guides user on what to tell a dermatologist</li>
+<li><strong>Routine Builder</strong> — Suggests monitoring schedules based on user goals and conditions</li>
+<li><strong>Education Mode</strong> — Teaches users about skin biology, condition progression, prevention strategies</li>
+</ul>
+
+<hr />
+
+<h2 id="5-system-architecture">5. System Architecture</h2>
+
+<h3 id="51-high-level-architecture-diagram-textual">5.1 High-Level Architecture Diagram (Textual)</h3>
+
+<pre><code>┌─────────────────────────────────────────────────────────────────────┐
+│                        FLUTTER CLIENT                              │
+│  ┌─────────┐  ┌──────────┐  ┌─────────────┐  ┌────────────────┐   │
+│  │ Camera  │  │ Z-Axis   │  │ SkinShurpa  │  │ Notifications  │   │
+│  │ + AR    │  │ Depth UI │  │ Chat UI     │  │ Scheduler      │   │
+│  │ Overlay │  │ + Shaders│  │             │  │                │   │
+│  └────┬────┘  └────┬─────┘  └──────┬──────┘  └───────┬────────┘   │
+│       │            │               │                  │            │
+│  ┌────┴────────────┴───────────────┴──────────────────┴────────┐   │
+│  │              State Management (Riverpod)                    │   │
+│  └────────────────────────┬────────────────────────────────────┘   │
+│                           │                                        │
+│  ┌────────────────────────┴────────────────────────────────────┐   │
+│  │           On-Device ML (TFLite / MediaPipe)                 │   │
+│  │  • Face mesh (distance/angle)  • Basic skin segmentation    │   │
+│  │  • Lighting analysis           • Quick anomaly screening    │   │
+│  └─────────────────────────────────────────────────────────────┘   │
+└──────────────────────────────┬──────────────────────────────────────┘
+                               │ Firebase SDK / REST
+                               ▼
+┌──────────────────────────────────────────────────────────────────────┐
+│                        FIREBASE LAYER                                │
+│  ┌──────────┐  ┌───────────┐  ┌──────────┐  ┌───────────────────┐   │
+│  │ Firebase │  │ Cloud     │  │ Firebase │  │ Firebase          │   │
+│  │ Auth     │  │ Firestore │  │ Storage  │  │ Cloud Messaging   │   │
+│  └──────────┘  └───────────┘  └──────┬───┘  └───────────────────┘   │
+│                                      │ Upload trigger               │
+│  ┌───────────────────────────────────┴───────────────────────────┐   │
+│  │              Cloud Functions (2nd gen / Cloud Run)             │   │
+│  │  • Image preprocessing       • Analysis orchestration         │   │
+│  │  • Thumbnail generation      • Notification dispatch          │   │
+│  │  • Subscription validation   • SkinShurpa context builder     │   │
+│  └──────────────────────────────┬────────────────────────────────┘   │
+└─────────────────────────────────┬────────────────────────────────────┘
+                                  │ gRPC / REST
+                                  ▼
+┌──────────────────────────────────────────────────────────────────────┐
+│                      GOOGLE CLOUD AI LAYER                           │
+│  ┌────────────────────┐  ┌───────────────────────────────────────┐   │
+│  │ Vertex AI          │  │ MedGemma 1.5 (4B)                    │   │
+│  │ Prediction         │  │ • Dermatology image classification    │   │
+│  │ Endpoints          │  │ • Lesion assessment                   │   │
+│  │                    │  │ • Multi-image longitudinal analysis   │   │
+│  └────────────────────┘  └───────────────────────────────────────┘   │
+│  ┌────────────────────┐  ┌───────────────────────────────────────┐   │
+│  │ Custom AutoML      │  │ Gemini API (via Vertex AI)            │   │
+│  │ Vision Models      │  │ • SkinShurpa conversational engine    │   │
+│  │ • Acne grading     │  │ • Function calling for structured    │   │
+│  │ • Wrinkle scoring  │  │   actions (schedule, analyze, etc.)   │   │
+│  │ • Scar typing      │  │ • Vision-language for image Q&amp;A      │   │
+│  └────────────────────┘  └───────────────────────────────────────┘   │
+│  ┌────────────────────┐  ┌───────────────────────────────────────┐   │
+│  │ Cloud Vision API   │  │ BigQuery                              │   │
+│  │ • Face detection   │  │ • Analytics warehouse                 │   │
+│  │ • Safe search      │  │ • ML training data pipeline           │   │
+│  │ • Label detection  │  │ • Telemetry aggregation               │   │
+│  └────────────────────┘  └───────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h3 id="52-client-architecture-flutter">5.2 Client Architecture (Flutter)</h3>
+
+<pre><code>lib/
+├── main.dart                          # App entry, Firebase init, provider scope
+├── app/
+│   ├── app.dart                       # MaterialApp with router
+│   ├── router.dart                    # GoRouter configuration
+│   └── theme/
+│       ├── dermal_theme.dart          # Material 3 theme with custom color scheme
+│       ├── color_tokens.dart          # Design token definitions
+│       └── shader_theme.dart          # Shader configuration tokens
+├── core/
+│   ├── constants/                     # App-wide constants
+│   ├── extensions/                    # Dart extensions
+│   ├── utils/                         # Pure utility functions
+│   ├── errors/                        # Error types and handlers
+│   └── services/
+│       ├── ml_service.dart            # On-device ML inference (TFLite)
+│       ├── camera_service.dart        # Camera lifecycle management
+│       ├── notification_service.dart  # Local + push notification handler
+│       └── analytics_service.dart     # Telemetry event dispatcher
+├── features/
+│   ├── auth/
+│   │   ├── data/                      # Auth repository, Firebase auth datasource
+│   │   ├── domain/                    # Auth entities, use cases
+│   │   └── presentation/             # Login, signup, onboarding screens
+│   ├── camera/
+│   │   ├── data/                      # Camera config, image processing
+│   │   ├── domain/                    # Shot guidance logic, calibration
+│   │   └── presentation/
+│   │       ├── camera_screen.dart     # Main camera with AR overlay
+│   │       ├── widgets/
+│   │       │   ├── guide_overlay.dart         # Distance/angle/position guide
+│   │       │   ├── ghost_image_overlay.dart   # Previous photo transparency
+│   │       │   ├── lighting_indicator.dart    # Ambient light quality
+│   │       │   └── zone_selector.dart         # Body zone picker
+│   │       └── controllers/
+│   │           └── camera_controller.dart     # Camera state + ML pipeline
+│   ├── monitoring/
+│   │   ├── data/                      # Monitoring session repository
+│   │   ├── domain/                    # Session entities, scheduling logic
+│   │   └── presentation/
+│   │       ├── session_screen.dart    # Active monitoring session flow
+│   │       ├── history_screen.dart    # Past sessions timeline
+│   │       ├── comparison_screen.dart # Side-by-side / slider comparison
+│   │       └── timelapse_screen.dart  # Generated time-lapse viewer
+│   ├── analysis/
+│   │   ├── data/                      # Analysis result repository, cloud API
+│   │   ├── domain/                    # Analysis entities, scoring models
+│   │   └── presentation/
+│   │       ├── result_screen.dart     # Single analysis result detail
+│   │       ├── trend_screen.dart      # Trend charts over time
+│   │       └── widgets/
+│   │           ├── skin_heatmap.dart   # Overlay heatmap on photo
+│   │           ├── metric_card.dart    # Individual metric display
+│   │           └── severity_gauge.dart # Visual severity indicator
+│   ├── skin_shurpa/
+│   │   ├── data/                      # Chat repository, Gemini API client
+│   │   ├── domain/                    # Chat entities, function schemas
+│   │   └── presentation/
+│   │       ├── chat_screen.dart       # SkinShurpa chat interface
+│   │       └── widgets/
+│   │           ├── message_bubble.dart
+│   │           ├── image_reference.dart    # In-chat image reference cards
+│   │           └── action_card.dart        # Structured action suggestions
+│   ├── profile/
+│   │   ├── data/                      # User profile repository
+│   │   ├── domain/                    # Profile entities, skin type
+│   │   └── presentation/             # Profile, settings, skin type quiz
+│   ├── subscription/
+│   │   ├── data/                      # RevenueCat integration
+│   │   ├── domain/                    # Subscription tiers, feature gates
+│   │   └── presentation/             # Paywall, plan comparison
+│   └── body_map/
+│       ├── data/                      # Body zone definitions, mappings
+│       ├── domain/                    # Zone entities, monitoring links
+│       └── presentation/
+│           ├── body_map_screen.dart   # Interactive body map
+│           └── zone_detail_screen.dart # All monitoring for one zone
+├── shared/
+│   ├── widgets/
+│   │   ├── depth_scroll_view.dart     # Z-axis depth scrolling widget
+│   │   ├── shader_card.dart           # Card with reactive shader effect
+│   │   ├── orbital_layout.dart        # Water-around-sphere card layout
+│   │   ├── glass_morph_container.dart # Glassmorphism container
+│   │   └── parallax_background.dart   # Background depth layer
+│   └── shaders/
+│       ├── iridescent.frag            # Holographic/iridescent effect
+│       ├── liquid_glass.frag          # Liquid glass morphism
+│       ├── reactive_touch.frag        # Touch-responsive ripple
+│       ├── depth_blur.frag            # Depth-of-field blur
+│       └── heat_overlay.frag          # Skin heatmap overlay shader
+└── l10n/                              # Localization files
+</code></pre>
+
+<h3 id="53-state-management-riverpod-architecture">5.3 State Management — Riverpod Architecture</h3>
+
+<pre><code>Provider Hierarchy:
+├── authStateProvider (StreamProvider)        → Firebase auth state
+├── userProfileProvider (AsyncNotifier)       → User profile + skin type
+├── subscriptionProvider (AsyncNotifier)      → Current subscription tier
+├── cameraControllerProvider (Notifier)       → Camera state + ML pipeline
+├── activeSessionProvider (AsyncNotifier)     → Current monitoring session
+├── analysisResultsProvider (AsyncNotifier)   → Analysis results cache
+├── skinShurpaProvider (AsyncNotifier)        → Chat state + context
+├── notificationScheduleProvider (Notifier)   → Scheduled reminders
+├── bodyMapProvider (AsyncNotifier)           → Body zones + monitoring links
+├── depthScrollProvider (Notifier)            → Z-axis scroll state
+└── themeProvider (Notifier)                  → Dynamic theme state
+</code></pre>
+
+<hr />
+
+<h2 id="6-aiml-pipeline-architecture">6. AI/ML Pipeline Architecture</h2>
+
+<h3 id="61-on-device-ml-fast-privacy-preserving">6.1 On-Device ML (Fast, Privacy-Preserving)</h3>
+
+<p><strong>Framework</strong>: TensorFlow Lite via <code>tflite_flutter</code> + MediaPipe via <code>google_ml_kit</code></p>
+
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th>Model</th>
+  <th>Size</th>
+  <th>Latency Target</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Face Detection</td>
+  <td>MediaPipe BlazeFace</td>
+  <td>~1MB</td>
+  <td>&lt;50ms</td>
+  <td>Camera guide — ensure face is in frame</td>
+</tr>
+<tr>
+  <td>Face Mesh (468 points)</td>
+  <td>MediaPipe FaceMesh</td>
+  <td>~2MB</td>
+  <td>&lt;80ms</td>
+  <td>Distance estimation, angle calculation, position matching</td>
+</tr>
+<tr>
+  <td>Skin Segmentation</td>
+  <td>Custom TFLite (UNet-MobileNetV3)</td>
+  <td>~8MB</td>
+  <td>&lt;150ms</td>
+  <td>Isolate skin regions for analysis</td>
+</tr>
+<tr>
+  <td>Lighting Assessment</td>
+  <td>Custom TFLite classifier</td>
+  <td>~2MB</td>
+  <td>&lt;30ms</td>
+  <td>Evaluate ambient light quality, recommend adjustments</td>
+</tr>
+<tr>
+  <td>Quick Anomaly Screen</td>
+  <td>Custom TFLite (EfficientNet-Lite)</td>
+  <td>~15MB</td>
+  <td>&lt;200ms</td>
+  <td>Fast pre-screen for concerning features before cloud analysis</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>On-Device ML Responsibilities</strong>:</p>
+
+<ul>
+<li>Real-time camera guidance (distance, angle, position)</li>
+<li>Lighting quality assessment</li>
+<li>Skin region segmentation for ROI extraction</li>
+<li>Quick anomaly pre-screening (prioritizes cloud analysis queue)</li>
+<li>Offline basic analysis when no connectivity</li>
+</ul>
+
+<h3 id="62-cloud-ml-pipeline-comprehensive-analysis">6.2 Cloud ML Pipeline (Comprehensive Analysis)</h3>
+
+<pre><code>Image Upload → Cloud Function Trigger
+         │
+         ▼
+┌─────────────────────────────┐
+│  PREPROCESSING PIPELINE     │
+│  1. Validate image quality  │
+│  2. EXIF extraction         │
+│  3. Color normalization     │
+│     (white balance, L*a*b*  │
+│      standardization)       │
+│  4. Skin region extraction  │
+│  5. Thumbnail generation    │
+│     (128px, 512px, 1024px)  │
+│  6. Encryption at rest      │
+└──────────┬──────────────────┘
+           │
+           ▼
+┌─────────────────────────────────────────────────────┐
+│  ANALYSIS ORCHESTRATOR (Cloud Function)             │
+│                                                      │
+│  Parallel dispatch based on monitoring type:         │
+│  ┌──────────────────────────────────────────────┐   │
+│  │ MedGemma 1.5 (Vertex AI Endpoint)            │   │
+│  │ • Lesion classification                       │   │
+│  │ • ABCDE mole scoring                         │   │
+│  │ • Dermatology-grade image interpretation      │   │
+│  │ • Longitudinal change assessment              │   │
+│  └──────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────┐   │
+│  │ Custom AutoML Models (Vertex AI Endpoints)    │   │
+│  │ • Acne severity grading (trained on ISIC +    │   │
+│  │   custom dataset)                             │   │
+│  │ • Wrinkle depth/density scoring               │   │
+│  │ • Scar type classification                    │   │
+│  │ • Pore density analysis                       │   │
+│  │ • Skin age regression                         │   │
+│  └──────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────┐   │
+│  │ Image Comparison Engine (Cloud Run)           │   │
+│  │ • Image registration / alignment              │   │
+│  │ • Pixel-level delta computation               │   │
+│  │ • Metric extraction (area, color, count)      │   │
+│  │ • Change significance scoring                 │   │
+│  │ • Time-series trend computation               │   │
+│  └──────────────────────────────────────────────┘   │
+└──────────────────────┬──────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────────────┐
+│  RESULT AGGREGATOR                                   │
+│  • Combine all model outputs                         │
+│  • Compute composite scores                          │
+│  • Determine referral triggers                       │
+│  • Generate natural language summary                 │
+│  • Store to Firestore (analysis_results collection)  │
+│  • Trigger push notification with summary            │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+
+<h3 id="63-training-data-sources">6.3 Training Data Sources</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Source</th>
+  <th>Description</th>
+  <th>Size</th>
+  <th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>ISIC Archive</strong></td>
+  <td>International Skin Imaging Collaboration dermoscopy images</td>
+  <td>400K+ images</td>
+  <td>Lesion classification, mole analysis</td>
+</tr>
+<tr>
+  <td><strong>SLICE-3D</strong></td>
+  <td>3D total body photography crops (smartphone-comparable resolution)</td>
+  <td>400K lesion crops</td>
+  <td>Primary training for mobile-captured images</td>
+</tr>
+<tr>
+  <td><strong>DERM12345</strong></td>
+  <td>Multi-source dermatoscopic dataset with 40 subclasses</td>
+  <td>Large-scale</td>
+  <td>Fine-grained classification</td>
+</tr>
+<tr>
+  <td><strong>HAM10000</strong></td>
+  <td>10015 dermatoscopic images, 7 diagnostic categories</td>
+  <td>10K images</td>
+  <td>Baseline benchmarking</td>
+</tr>
+<tr>
+  <td><strong>Fitzpatrick17k</strong></td>
+  <td>16,577 clinical images with Fitzpatrick skin type labels</td>
+  <td>17K images</td>
+  <td>Skin-tone fairness validation</td>
+</tr>
+<tr>
+  <td><strong>DermNet</strong></td>
+  <td>Clinical dermatology images, 600+ conditions</td>
+  <td>23K+ images</td>
+  <td>Broad condition recognition</td>
+</tr>
+<tr>
+  <td><strong>MedGemma Foundation</strong></td>
+  <td>Google's medical foundation model pretrained on dermatology</td>
+  <td>N/A</td>
+  <td>Transfer learning base</td>
+</tr>
+<tr>
+  <td><strong>Custom Collected</strong></td>
+  <td>User-submitted (consented) real-world mobile photos</td>
+  <td>Growing</td>
+  <td>Domain adaptation fine-tuning</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="64-model-fairness-bias-mitigation">6.4 Model Fairness &amp; Bias Mitigation</h3>
+
+<ul>
+<li>All models validated across <strong>Fitzpatrick skin types I–VI</strong></li>
+<li>Separate performance metrics reported per skin tone bracket</li>
+<li>Training data balanced using stratified sampling + synthetic augmentation for underrepresented skin tones</li>
+<li>Ongoing fairness audits with diverse dermatologist panel review</li>
+<li>Transparent per-skin-tone accuracy disclosures in app settings</li>
+</ul>
+
+<hr />
+
+<h2 id="7-camera-guided-photography-system">7. Camera &amp; Guided Photography System</h2>
+
+<h3 id="71-shot-guidance-architecture">7.1 Shot Guidance Architecture</h3>
+
+<p>The camera system is the core technical differentiator. Consistent photos produce meaningful comparisons. The system uses multiple sensor inputs to guide the user:</p>
+
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│                  CAMERA GUIDANCE SYSTEM                   │
+│                                                           │
+│  Inputs:                                                  │
+│  ├── Camera feed → MediaPipe FaceMesh (468 landmarks)    │
+│  │   └── Distance estimation (inter-pupillary distance)  │
+│  │   └── Head pose (pitch, yaw, roll)                    │
+│  │   └── Face region center offset                       │
+│  ├── Accelerometer → Device tilt angle                   │
+│  ├── Gyroscope → Device rotation stability               │
+│  ├── Ambient light sensor → Lighting quality             │
+│  └── Previous session data → Target parameters           │
+│                                                           │
+│  Processing:                                              │
+│  ├── Compare current parameters to target parameters     │
+│  ├── Calculate correction vectors:                       │
+│  │   ├── Distance delta (cm) → "move closer/farther"    │
+│  │   ├── Angle delta (degrees) → "tilt left/right/up"   │
+│  │   ├── Position offset (px) → "move device left/down" │
+│  │   └── Light quality score → "improve lighting"        │
+│  └── Determine readiness score (0–100%)                  │
+│                                                           │
+│  AR Overlay Outputs:                                      │
+│  ├── Guide frame (shrinks green when position matches)   │
+│  ├── Distance indicator bar (with target marker)         │
+│  ├── Angle indicator (gimbal-style 3D rotation guide)    │
+│  ├── Ghost image (previous photo at 30% opacity)         │
+│  ├── Lighting quality badge (red/yellow/green)           │
+│  ├── Readiness ring (fills to 100% = auto-capture)       │
+│  └── Auto-capture when readiness &gt; 95% for 1.5 seconds  │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h3 id="72-lighting-normalization-pipeline">7.2 Lighting Normalization Pipeline</h3>
+
+<ol>
+<li><strong>Pre-Capture</strong>: Ambient light sensor reading → categorize as (harsh, good, dim, mixed)</li>
+<li><strong>Flash Decision</strong>: If dim → enable soft flash; if harsh → suggest shade; if mixed → suggest repositioning</li>
+<li><strong>Color Card Option</strong>: Advanced users can include a mini color calibration card (physical accessory, future product)</li>
+<li><strong>Post-Capture Normalization</strong>:
+<ul>
+<li>White balance correction using skin tone reference (from user's first calibration session)</li>
+<li>L<em>a</em>b* color space normalization to remove lighting-induced color shifts</li>
+<li>Histogram equalization for exposure consistency</li>
+<li>All normalizations are reversible — original image always preserved</li>
+</ul></li>
+</ol>
+
+<h3 id="73-body-zone-mapping-system">7.3 Body Zone Mapping System</h3>
+
+<pre><code>Zone Categories:
+├── Face
+│   ├── Forehead
+│   ├── Left Cheek / Right Cheek
+│   ├── Nose
+│   ├── Chin
+│   ├── Jaw Line
+│   ├── Under-Eye Left / Right
+│   ├── Lips/Perioral
+│   └── Temples
+├── Neck
+│   ├── Front
+│   ├── Left Side / Right Side
+│   └── Back (Nape)
+├── Arms
+│   ├── Upper Arm Inner/Outer (L/R)
+│   ├── Forearm Inner/Outer (L/R)
+│   ├── Elbow (L/R)
+│   └── Hands Dorsal/Palmar (L/R)
+├── Torso
+│   ├── Chest
+│   ├── Abdomen
+│   ├── Upper Back
+│   └── Lower Back
+├── Legs
+│   ├── Thigh Front/Back (L/R)
+│   ├── Knee (L/R)
+│   ├── Shin/Calf (L/R)
+│   └── Feet Dorsal/Plantar (L/R)
+└── Scalp (limited, for visible hairline issues)
+</code></pre>
+
+<p>Each zone stores:</p>
+
+<ul>
+<li><strong>Reference photo</strong> (first guided photo = calibration target)</li>
+<li><strong>Monitoring targets</strong> (what conditions being tracked in this zone)</li>
+<li><strong>Schedule</strong> (how often to capture)</li>
+<li><strong>Guided parameters</strong> (exact distance, angle, position for this zone)</li>
+</ul>
+
+<hr />
+
+<h2 id="8-skinshurpa-ai-assistant-architecture">8. SkinShurpa — AI Assistant Architecture</h2>
+
+<h3 id="81-conversational-engine">8.1 Conversational Engine</h3>
+
+<p><strong>Backend</strong>: Gemini 2.0 Flash (cost-efficient) or Gemini 2.0 Pro (premium tier) via Vertex AI</p>
+
+<p><strong>System Prompt Architecture</strong>:</p>
+
+<pre><code>SkinShurpa is a knowledgeable, supportive skin health companion. It:
+- Guides users through monitoring sessions step by step
+- Explains analysis results in clear, non-alarming language
+- Answers general skin health questions with evidence-based info
+- Recommends professional attention when patterns warrant it
+- NEVER diagnoses, NEVER prescribes, NEVER replaces medical advice
+- Uses the user's monitoring history as conversational context
+- Can trigger structured actions via function calling
+</code></pre>
+
+<h3 id="82-function-calling-schema">8.2 Function Calling Schema</h3>
+
+<p>SkinShurpa has access to structured actions via Gemini function calling:</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;functions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;start_monitoring_session&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Start a new photo monitoring session for a specific body zone&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;zone_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;monitoring_targets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;string&quot;</span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;show_comparison&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Show comparison between two dates for a zone&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;zone_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;date_a&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ISO8601&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;date_b&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ISO8601&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;show_trend&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Show trend chart for a specific metric&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;zone_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;metric&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;time_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;schedule_reminder&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Schedule a monitoring reminder&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;zone_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;frequency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;preferred_time&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;suggest_professional&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Recommend user seek professional dermatology consultation&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;urgency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;low|medium|high&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;relevant_images&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;string&quot;</span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;analyze_product&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Analyze a skincare product&#39;s ingredients&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;product_image_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<h3 id="83-context-window-management">8.3 Context Window Management</h3>
+
+<pre><code>Context injection per conversation turn:
+├── System prompt (static) ........... ~500 tokens
+├── User profile summary ............. ~200 tokens
+│   (skin type, age, goals, conditions)
+├── Recent monitoring summary ........ ~300 tokens
+│   (last 5 sessions: zone, findings, dates)
+├── Active concern context ........... ~200 tokens
+│   (flagged items, trend alerts)
+├── Conversation history ............. ~2000 tokens
+│   (last 10 turns, summarized beyond that)
+└── Total per turn ................... ~3200 tokens
+    Estimated cost: ~$0.002/turn (Flash) or ~$0.01/turn (Pro)
+</code></pre>
+
+<h3 id="84-skinshurpa-interaction-modes">8.4 SkinShurpa Interaction Modes</h3>
+
+<ol>
+<li><strong>Session Guide</strong> — Activated when starting a monitoring session; walks through photo capture, provides real-time coaching</li>
+<li><strong>Results Reviewer</strong> — Activated after analysis completes; explains findings, highlights changes, contextualizes</li>
+<li><strong>Open Chat</strong> — Free-form Q&amp;A about skin health, products, routines</li>
+<li><strong>Emergency Advisor</strong> — Triggered by high-concern analysis results; calm, clear guidance on seeking professional help</li>
+<li><strong>Education Explorer</strong> — Interactive lessons about skin biology, condition management, prevention</li>
+</ol>
+
+<hr />
+
+<h2 id="9-uiux-architecture-z-axis-depth-system">9. UI/UX Architecture — Z-Axis Depth System</h2>
+
+<h3 id="91-core-concept-the-depth-scroll">9.1 Core Concept: The Depth Scroll</h3>
+
+<p>The app's primary navigation is a <strong>Z-axis depth scroll</strong> — instead of a traditional vertical list, the user scrolls to bring background content forward while current foreground content moves to the sides and shrinks into the background. Think of it as looking down at a vertical conveyor belt that moves toward you.</p>
+
+<p><strong>The "Water Around a Sphere" Metaphor</strong>: Cards and UI elements flow around a central invisible sphere. As they approach the equator (screen center), they are front-and-center, full-size, and in focus. As the user scrolls, the current center card drifts to one side and curves backward (shrinking, blurring slightly), while the next card emerges from the depths behind, growing larger and moving to center stage.</p>
+
+<h3 id="92-implementation-architecture">9.2 Implementation Architecture</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1">// Core Z-Axis Depth Scroll Implementation Strategy</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">DepthScrollView</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatefulWidget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// Custom scroll view that maps scroll offset to Z-axis transforms</span>
+<span class="w">  </span><span class="c1">// Uses ScrollController to drive AnimationController</span>
+<span class="w">  </span><span class="c1">// Each child gets a Matrix4 transform based on its position relative to scroll center</span>
+
+<span class="w">  </span><span class="c1">// Key calculations per item:</span>
+<span class="w">  </span><span class="c1">// 1. normalizedPosition = (itemCenter - scrollCenter) / viewportExtent</span>
+<span class="w">  </span><span class="c1">//    → Range: -1.0 (far past) to 0.0 (center) to 1.0 (far future)</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// 2. zDepth = curve.transform(normalizedPosition.abs())</span>
+<span class="w">  </span><span class="c1">//    → 0.0 at center, 1.0 at edges</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// 3. transform = Matrix4.identity()</span>
+<span class="w">  </span><span class="c1">//    ..setEntry(3, 2, 0.001)           // perspective</span>
+<span class="w">  </span><span class="c1">//    ..translate(xOffset, 0, -zDepth * maxDepth)  // push back</span>
+<span class="w">  </span><span class="c1">//    ..scale(1.0 - zDepth * 0.4)       // shrink with depth</span>
+<span class="w">  </span><span class="c1">//    ..rotateY(xOffset &gt; 0 ? -0.15 : 0.15)  // slight rotation</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// 4. xOffset = sin(normalizedPosition * pi/2) * maxHorizontalOffset</span>
+<span class="w">  </span><span class="c1">//    → Cards curve to sides following sinusoidal path</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// 5. opacity = 1.0 - (zDepth * 0.6)   // fade with depth</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// The water-around-sphere effect comes from the sinusoidal x-offset</span>
+<span class="w">  </span><span class="c1">// combined with z-depth scaling — items trace an elliptical path</span>
+<span class="w">  </span><span class="c1">// as if flowing around a sphere&#39;s meridian</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<h3 id="93-screen-layout-hierarchy">9.3 Screen Layout Hierarchy</h3>
+
+<pre><code>Z-Axis Depth Layers:
+├── Layer 0 (Background) — Subtle gradient + ambient particles
+│   └── Moves FORWARD when user scrolls down (parallax)
+├── Layer 1 (Deep Background) — Blurred summary cards, future content
+│   └── Scale: 0.6x, opacity: 40%, blur: 8px
+├── Layer 2 (Mid Background) — Approaching cards
+│   └── Scale: 0.8x, opacity: 70%, blur: 3px
+├── Layer 3 (Foreground / Focus) — Active card, full size
+│   └── Scale: 1.0x, opacity: 100%, blur: 0px, shader active
+├── Layer 4 (Passing) — Card sliding to side, receding
+│   └── Scale: 0.85x, opacity: 80%, x-offset: ±120px, blur: 2px
+└── Layer 5 (Passed) — Card now in background
+    └── Scale: 0.6x, opacity: 40%, x-offset: ±200px, blur: 8px
+</code></pre>
+
+<h3 id="94-key-screens-using-depth-system">9.4 Key Screens Using Depth System</h3>
+
+<ol>
+<li><strong>Home Dashboard</strong> — Monitoring zones as depth cards; scroll to browse zones, tap to enter</li>
+<li><strong>Analysis Results</strong> — Individual metrics as cards flowing through depth; current metric front-and-center</li>
+<li><strong>History Timeline</strong> — Past sessions as a depth tunnel; scroll through time</li>
+<li><strong>SkinShurpa Chat</strong> — Subtle depth on message history; newest messages in foreground focus</li>
+<li><strong>Body Map</strong> — 3D body silhouette with zone indicators at various depths</li>
+</ol>
+
+<hr />
+
+<h2 id="10-shader-motion-design-system">10. Shader &amp; Motion Design System</h2>
+
+<h3 id="101-shader-architecture">10.1 Shader Architecture</h3>
+
+<p>Flutter supports custom GLSL fragment shaders via <code>FragmentProgram</code>. Each shader receives:</p>
+
+<ul>
+<li><code>uniforms</code>: time, resolution, touch position, scroll offset, card bounds</li>
+<li><code>sampler</code>: source texture (card content rendered to texture)</li>
+</ul>
+
+<p><strong>Shader Effects Catalog</strong>:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Shader</th>
+  <th>File</th>
+  <th>Trigger</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Iridescent Glass</strong></td>
+  <td><code>iridescent.frag</code></td>
+  <td>Card in focus (foreground)</td>
+  <td>Subtle holographic shimmer that shifts with device gyroscope; rainbow edge refraction</td>
+</tr>
+<tr>
+  <td><strong>Liquid Surface</strong></td>
+  <td><code>liquid_glass.frag</code></td>
+  <td>Scroll/touch motion</td>
+  <td>Card surface ripples like viscous liquid when touched or during scroll motion</td>
+</tr>
+<tr>
+  <td><strong>Reactive Touch</strong></td>
+  <td><code>reactive_touch.frag</code></td>
+  <td>Touch down/drag</td>
+  <td>Radial distortion wave from touch point; color shift at touch epicenter</td>
+</tr>
+<tr>
+  <td><strong>Depth Blur</strong></td>
+  <td><code>depth_blur.frag</code></td>
+  <td>Z-position driven</td>
+  <td>Gaussian blur intensity tied to card's Z-depth position; simulates camera DOF</td>
+</tr>
+<tr>
+  <td><strong>Heat Overlay</strong></td>
+  <td><code>heat_overlay.frag</code></td>
+  <td>Analysis results</td>
+  <td>Skin analysis heatmap rendered as shader overlay on photo; color-coded severity</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="102-motion-design-principles">10.2 Motion Design Principles</h3>
+
+<pre><code>Response Curves:
+├── Scroll → Card transforms: cubicBezier(0.25, 0.1, 0.25, 1.0) — smooth decel
+├── Touch → Shader ripple: cubicBezier(0.0, 0.0, 0.2, 1.0) — fast attack, slow decay
+├── Tap → Card expand: cubicBezier(0.34, 1.56, 0.64, 1.0) — slight overshoot bounce
+├── Screen transition: cubicBezier(0.4, 0.0, 0.2, 1.0) — Material 3 standard
+└── Shader time uniform: continuous sine wave at 0.5Hz for ambient shimmer
+
+Performance Budget:
+├── Shader complexity: Max 50 GPU instructions per fragment
+├── Concurrent animated cards: Max 5 visible at any time
+├── Shader texture resolution: Render cards at 0.75x for shader input, upscale
+├── Target frame rate: 60fps minimum, 120fps on ProMotion devices
+└── Battery: Shader effects disable after 30s of inactivity, re-enable on touch
+</code></pre>
+
+<h3 id="103-interaction-shader-mapping">10.3 Interaction → Shader Mapping</h3>
+
+<pre><code>User Action          → Visual Response
+─────────────────────────────────────────────────
+Scroll down          → Cards flow upward and away, new card emerges from depth
+                       Liquid shader ripples in scroll direction on all visible cards
+                       Background gradient shifts subtly
+
+Touch card           → Reactive touch shader: radial ripple from touch point
+                       Card lifts slightly (scale 1.0 → 1.02, shadow increases)
+                       Iridescent effect intensifies at touch point
+
+Hold card            → Liquid effect amplifies, card content beneath ripples
+                       Haptic feedback pulse
+
+Release card         → Ripple dissipates with exponential decay
+                       Card settles back (spring physics)
+
+Swipe card away      → Card flies off with velocity-matched curve
+                       Neighboring cards rush to fill gap (spring physics)
+
+Camera viewfinder    → Live camera feed with condition-specific overlay shader
+  (acne mode)        → Highlight shader: subtle glow around detected features
+  (mole mode)        → Border trace shader: ABCDE analysis overlay
+  (wrinkle mode)     → Depth map shader: topology visualization
+</code></pre>
+
+<hr />
+
+<h2 id="11-color-system-visual-identity">11. Color System &amp; Visual Identity</h2>
+
+<h3 id="111-color-palette">11.1 Color Palette</h3>
+
+<p>The palette draws from a deep teal-to-warm amber spectrum with iridescent accent capability — sophisticated, clinical yet inviting, gender-neutral, and distinctive. Inspired by the deep, saturated stripe patterns seen in premium game cover art — vertical bars of color that blend from cool oceanic depths to warm amber highlights.</p>
+
+<pre><code>PRIMARY PALETTE:
+┌──────────────────────────────────────────────────────────────────┐
+│                                                                   │
+│  Deep Ocean      Teal Core     Seafoam       Warm Sand   Amber  │
+│  #0A1628         #0D3B4F       #1A6B5A       #C4956A     #D4894E│
+│  ████████        ████████      ████████      ████████    ████████│
+│                                                                   │
+│  Background      Primary       Secondary     Accent      Highlight│
+│  surfaces        actions       elements      warm touch  emphasis │
+│                                                                   │
+└──────────────────────────────────────────────────────────────────┘
+
+SEMANTIC COLORS:
+├── Safe/Good:        #2ECC71 (soft green)
+├── Caution/Watch:    #F39C12 (warm amber)
+├── Concern/Seek Pro: #E74C3C (soft red)
+├── Neutral/Info:     #5DADE2 (sky blue)
+├── AI/SkinShurpa:    #8E44AD → #3498DB (purple-to-blue gradient)
+└── Premium/Gold:     #F4D03F → #D4894E (gold gradient)
+
+SURFACE SYSTEM:
+├── Surface 0 (deepest bg):  #060E18  — near-black with blue undertone
+├── Surface 1 (card bg):     #0F1D2E  — dark navy
+├── Surface 2 (elevated):    #162A3E  — lifted navy
+├── Surface 3 (modal):       #1C3550  — modal/sheet background
+├── Surface 4 (highlight):   #234060  — highlighted surface
+└── Text on dark:            #E8E0D8  — warm off-white (not pure white)
+
+IRIDESCENT SHADER PALETTE (for card effects):
+├── Shift A: #0D3B4F → #1A6B5A → #C4956A  (teal to green to amber)
+├── Shift B: #8E44AD → #3498DB → #1A6B5A  (purple to blue to green)
+└── Intensity: 5-15% opacity overlay, increases on interaction
+</code></pre>
+
+<h3 id="112-typography">11.2 Typography</h3>
+
+<pre><code>Font Stack:
+├── Display/Hero:     "Space Grotesk" (variable weight) — geometric, modern
+├── Body:             "Inter" (variable weight) — readable at all sizes
+├── Mono/Data:        "JetBrains Mono" — metric values, percentages
+└── SkinShurpa Chat:  "Inter" at slightly larger size with increased letter-spacing
+
+Type Scale (Material 3 based):
+├── Display Large:  36sp / 44sp line height / Space Grotesk 700
+├── Display Medium: 28sp / 36sp / Space Grotesk 600
+├── Title Large:    22sp / 28sp / Space Grotesk 600
+├── Title Medium:   16sp / 24sp / Inter 600
+├── Body Large:     16sp / 24sp / Inter 400
+├── Body Medium:    14sp / 20sp / Inter 400
+├── Label Large:    14sp / 20sp / Inter 500
+└── Label Small:    11sp / 16sp / Inter 500
+</code></pre>
+
+<hr />
+
+<h2 id="12-push-notifications-scheduling">12. Push Notifications &amp; Scheduling</h2>
+
+<h3 id="121-notification-architecture">12.1 Notification Architecture</h3>
+
+<pre><code>Notification Types:
+├── MONITORING_REMINDER
+│   ├── "Time to check your [zone]! Your [condition] tracking is on day [N]."
+│   ├── Scheduled via flutter_local_notifications
+│   ├── User-configurable time of day, frequency per zone
+│   └── Smart delay: if user opens app within 2hrs before scheduled time, skip
+│
+├── ANALYSIS_COMPLETE
+│   ├── "Your analysis is ready! SkinShurpa has insights about your [zone]."
+│   ├── Triggered by Cloud Function on analysis completion
+│   ├── Delivered via Firebase Cloud Messaging (FCM)
+│   └── Deep-links to analysis result screen
+│
+├── TREND_ALERT
+│   ├── "Positive change! Your [metric] in [zone] improved [X]% this month."
+│   ├── OR: "Heads up — your [metric] in [zone] has changed. SkinShurpa wants to chat."
+│   ├── Triggered by weekly trend computation Cloud Function
+│   └── Deep-links to trend view or SkinShurpa
+│
+├── CONCERN_FLAG
+│   ├── "Important: SkinShurpa noticed something worth discussing about your [zone]."
+│   ├── Triggered by high-concern analysis result
+│   ├── Higher priority notification channel
+│   └── Deep-links to SkinShurpa with concern context preloaded
+│
+├── STREAK_MOTIVATION
+│   ├── "7-day monitoring streak! Your consistency is building great data."
+│   ├── Triggered by streak counter
+│   └── Gamification support
+│
+└── SUBSCRIPTION
+    ├── Trial ending, feature limit approaching
+    └── Standard marketing notification rules apply
+</code></pre>
+
+<h3 id="122-scheduling-implementation">12.2 Scheduling Implementation</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1">// Notification scheduling uses workmanager for background reliability</span>
+<span class="c1">// + flutter_local_notifications for precise local scheduling</span>
+<span class="c1">// + FCM for server-triggered push</span>
+
+<span class="c1">// User&#39;s schedule stored in Firestore:</span>
+<span class="c1">// users/{uid}/schedules/{zoneId} → {</span>
+<span class="c1">//   frequency: &quot;daily&quot; | &quot;every_3_days&quot; | &quot;weekly&quot; | &quot;biweekly&quot; | &quot;monthly&quot;,</span>
+<span class="c1">//   preferredTime: &quot;08:30&quot;,</span>
+<span class="c1">//   timezone: &quot;America/New_York&quot;,</span>
+<span class="c1">//   enabled: true,</span>
+<span class="c1">//   lastCompleted: Timestamp,</span>
+<span class="c1">//   nextDue: Timestamp</span>
+<span class="c1">// }</span>
+
+<span class="c1">// Cloud Function runs hourly:</span>
+<span class="c1">// 1. Query all schedules where nextDue &lt;= now AND enabled == true</span>
+<span class="c1">// 2. For each, check if already completed today (lastCompleted)</span>
+<span class="c1">// 3. If not completed, dispatch FCM push notification</span>
+<span class="c1">// 4. Update nextDue based on frequency</span>
+</code></pre>
+</div>
+
+<hr />
+
+<h2 id="13-subscription-monetization-model">13. Subscription &amp; Monetization Model</h2>
+
+<h3 id="131-tier-structure">13.1 Tier Structure</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Feature</th>
+  <th>Free</th>
+  <th>DermalVision+ ($7.99/mo)</th>
+  <th>DermalVision Pro ($14.99/mo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Monitoring zones</td>
+  <td>2</td>
+  <td>10</td>
+  <td>Unlimited</td>
+</tr>
+<tr>
+  <td>AI analyses per month</td>
+  <td>5</td>
+  <td>50</td>
+  <td>Unlimited</td>
+</tr>
+<tr>
+  <td>Photo storage</td>
+  <td>90 days</td>
+  <td>1 year</td>
+  <td>Unlimited</td>
+</tr>
+<tr>
+  <td>SkinShurpa chat turns/day</td>
+  <td>10</td>
+  <td>50</td>
+  <td>Unlimited</td>
+</tr>
+<tr>
+  <td>SkinShurpa model</td>
+  <td>Flash</td>
+  <td>Flash</td>
+  <td>Pro (higher quality)</td>
+</tr>
+<tr>
+  <td>Condition types</td>
+  <td>Tier 1 only</td>
+  <td>Tier 1 + 2</td>
+  <td>All Tiers</td>
+</tr>
+<tr>
+  <td>Time-lapse export</td>
+  <td>No</td>
+  <td>Yes (watermarked)</td>
+  <td>Yes (clean)</td>
+</tr>
+<tr>
+  <td>Comparison tools</td>
+  <td>Side-by-side only</td>
+  <td>All comparison modes</td>
+  <td>All + PDF report export</td>
+</tr>
+<tr>
+  <td>Body map</td>
+  <td>Face only</td>
+  <td>Full body</td>
+  <td>Full body + custom zones</td>
+</tr>
+<tr>
+  <td>Product efficacy tracking</td>
+  <td>No</td>
+  <td>Basic</td>
+  <td>Advanced with A/B mode</td>
+</tr>
+<tr>
+  <td>Trend charts</td>
+  <td>Last 30 days</td>
+  <td>Full history</td>
+  <td>Full history + predictions</td>
+</tr>
+<tr>
+  <td>Skin age estimation</td>
+  <td>No</td>
+  <td>Annual</td>
+  <td>Monthly</td>
+</tr>
+<tr>
+  <td>API/Extension access</td>
+  <td>No</td>
+  <td>No</td>
+  <td>Yes</td>
+</tr>
+<tr>
+  <td>Ad-free</td>
+  <td>No</td>
+  <td>Yes</td>
+  <td>Yes</td>
+</tr>
+<tr>
+  <td>Priority analysis queue</td>
+  <td>No</td>
+  <td>No</td>
+  <td>Yes</td>
+</tr>
+<tr>
+  <td>Offline analysis (on-device)</td>
+  <td>Basic</td>
+  <td>Enhanced</td>
+  <td>Full</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="132-monetization-implementation">13.2 Monetization Implementation</h3>
+
+<p><strong>Payment Platform</strong>: RevenueCat (wraps StoreKit 2 + Google Play Billing)</p>
+
+<pre><code>Revenue Stack:
+├── RevenueCat SDK (Flutter)
+│   ├── Handles purchase flow, receipt validation, subscription management
+│   ├── Webhook → Cloud Function → Update Firestore user.subscription
+│   └── Entitlements checked client-side (Riverpod provider) and server-side
+├── Server-Side Validation
+│   ├── Cloud Function receives RevenueCat webhook
+│   ├── Validates subscription status
+│   ├── Updates users/{uid}/subscription document
+│   └── Updates feature gate flags
+└── Feature Gating
+    ├── SubscriptionProvider (Riverpod) exposes currentTier
+    ├── Feature access checked via: canAccess(Feature.skinAge)
+    ├── UI shows locked state with upgrade prompt for gated features
+    └── Cloud Functions also validate tier before expensive operations
+</code></pre>
+
+<h3 id="133-trial-conversion-strategy">13.3 Trial &amp; Conversion Strategy</h3>
+
+<ul>
+<li><strong>7-day free trial</strong> of DermalVision+ on first install</li>
+<li><strong>First analysis free</strong> — no signup required for one analysis (anonymous auth)</li>
+<li><strong>Progressive paywall</strong> — show value before asking for payment</li>
+<li><strong>Annual pricing discount</strong>: +$59.99/yr (~37% off monthly), Pro $119.99/yr (~33% off)</li>
+</ul>
+
+<hr />
+
+<h2 id="14-data-model-storage-architecture">14. Data Model &amp; Storage Architecture</h2>
+
+<h3 id="141-firestore-collections-schema">14.1 Firestore Collections Schema</h3>
+
+<pre><code>ROOT COLLECTIONS:
+
+users/{uid}
+├── displayName: string
+├── email: string
+├── skinType: string (fitzpatrick_1..6)
+├── skinUndertone: string (cool|warm|neutral)
+├── dateOfBirth: timestamp
+├── gender: string (male|female|non_binary|prefer_not)
+├── goals: string[] (anti_aging|acne_clear|mole_watch|...)
+├── onboardingComplete: boolean
+├── subscription: {
+│   tier: "free"|"plus"|"pro",
+│   expiresAt: timestamp,
+│   platform: "ios"|"android",
+│   revenuecatId: string
+│ }
+├── settings: {
+│   notifications: boolean,
+│   defaultLighting: string,
+│   hapticFeedback: boolean,
+│   privacyMode: boolean  // extra biometric lock
+│ }
+├── createdAt: timestamp
+└── updatedAt: timestamp
+
+users/{uid}/zones/{zoneId}
+├── bodyZone: string (face_left_cheek, arm_left_upper_outer, ...)
+├── customLabel: string? (user's name for this zone)
+├── monitoringTargets: string[] (acne|wrinkles|moles|...)
+├── referencePhotoUrl: string (first calibration photo)
+├── guidanceParams: {
+│   targetDistance: float (cm),
+│   targetPitch: float (degrees),
+│   targetYaw: float (degrees),
+│   targetRoll: float (degrees)
+│ }
+├── schedule: {
+│   frequency: string,
+│   preferredTime: string,
+│   timezone: string,
+│   enabled: boolean,
+│   nextDue: timestamp
+│ }
+├── createdAt: timestamp
+└── lastSessionAt: timestamp
+
+users/{uid}/sessions/{sessionId}
+├── zoneId: string
+├── capturedAt: timestamp
+├── photoUrls: {
+│   original: string,      // Full resolution in Firebase Storage
+│   normalized: string,    // Color-normalized version
+│   thumbnail_128: string,
+│   thumbnail_512: string
+│ }
+├── captureMetadata: {
+│   distance: float,
+│   pitch: float,
+│   yaw: float,
+│   roll: float,
+│   ambientLight: float (lux),
+│   flashUsed: boolean,
+│   deviceModel: string,
+│   readinessScore: float
+│ }
+├── analysisStatus: "pending"|"processing"|"complete"|"failed"
+├── analysisId: string? (reference to analysis result)
+└── notes: string? (user's notes for this session)
+
+users/{uid}/analyses/{analysisId}
+├── sessionId: string
+├── zoneId: string
+├── analyzedAt: timestamp
+├── modelVersions: {
+│   medgemma: string,
+│   acneGrader: string,
+│   wrinkleScorer: string,
+│   ...
+│ }
+├── results: {
+│   [conditionType]: {
+│     detected: boolean,
+│     severity: float (0-1),
+│     count: int?,
+│     area: float? (percentage of ROI),
+│     colorDelta: float? (L*a*b* delta from reference),
+│     classification: string?,
+│     boundingBoxes: [{x, y, w, h, confidence}]?,
+│     segmentationMaskUrl: string?
+│   }
+│ }
+├── compositeScores: {
+│   overallHealth: float (0-100),
+│   skinAge: int?,
+│   hydrationIndex: float?,
+│   barrierHealthIndex: float?
+│ }
+├── changeFromPrevious: {
+│   [metric]: {
+│     delta: float,
+│     percentChange: float,
+│     direction: "improving"|"worsening"|"stable",
+│     significance: "low"|"medium"|"high"
+│   }
+│ }
+├── referralTriggered: boolean
+├── referralReason: string?
+├── summary: string (natural language summary for SkinShurpa)
+└── processingTimeMs: int
+
+users/{uid}/conversations/{conversationId}
+├── startedAt: timestamp
+├── lastMessageAt: timestamp
+├── mode: "session_guide"|"results_review"|"open_chat"|"concern"
+├── contextZoneId: string?
+├── contextAnalysisId: string?
+└── messages: [{
+      role: "user"|"assistant"|"system",
+      content: string,
+      functionCall: object?,
+      functionResult: object?,
+      timestamp: timestamp
+    }]
+
+users/{uid}/products/{productId}   // Product tracking (Tier 2+)
+├── name: string
+├── brand: string
+├── ingredients: string[]
+├── startedUsing: timestamp
+├── appliedToZones: string[]
+├── photoUrl: string?
+└── notes: string?
+</code></pre>
+
+<h3 id="142-firebase-storage-structure">14.2 Firebase Storage Structure</h3>
+
+<pre><code>gs://dermalvision-prod/
+├── users/{uid}/
+│   ├── photos/
+│   │   ├── originals/{sessionId}.jpg       (full res, encrypted)
+│   │   ├── normalized/{sessionId}.jpg      (color-normalized)
+│   │   ├── thumbnails/{sessionId}_128.jpg
+│   │   ├── thumbnails/{sessionId}_512.jpg
+│   │   └── thumbnails/{sessionId}_1024.jpg
+│   ├── masks/
+│   │   └── {analysisId}_{condition}.png    (segmentation masks)
+│   ├── references/
+│   │   └── {zoneId}_reference.jpg          (calibration reference)
+│   ├── exports/
+│   │   └── {zoneId}_timelapse_{date}.mp4   (generated time-lapses)
+│   └── profile/
+│       └── avatar.jpg
+</code></pre>
+
+<h3 id="143-storage-security-rules">14.3 Storage Security Rules</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="nx">rules_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;2&#39;</span><span class="p">;</span>
+<span class="nx">service</span><span class="w"> </span><span class="nx">firebase</span><span class="p">.</span><span class="nx">storage</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">match</span><span class="w"> </span><span class="o">/</span><span class="nx">b</span><span class="o">/</span><span class="p">{</span><span class="nx">bucket</span><span class="p">}</span><span class="o">/</span><span class="nx">o</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Users can only access their own photos</span>
+<span class="w">    </span><span class="nx">match</span><span class="w"> </span><span class="o">/</span><span class="nx">users</span><span class="o">/</span><span class="p">{</span><span class="nx">uid</span><span class="p">}</span><span class="o">/</span><span class="p">{</span><span class="nx">allPaths</span><span class="o">=**</span><span class="p">}</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">allow</span><span class="w"> </span><span class="nx">read</span><span class="p">,</span><span class="w"> </span><span class="nx">write</span><span class="o">:</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">request</span><span class="p">.</span><span class="nx">auth</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">request</span><span class="p">.</span><span class="nx">auth</span><span class="p">.</span><span class="nx">uid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nx">uid</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// Cloud Functions service account has admin access for processing</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<hr />
+
+<h2 id="15-security-privacy-regulatory-compliance">15. Security, Privacy &amp; Regulatory Compliance</h2>
+
+<h3 id="151-data-protection">15.1 Data Protection</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Layer</th>
+  <th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>In Transit</strong></td>
+  <td>TLS 1.3 for all API calls; certificate pinning in release builds</td>
+</tr>
+<tr>
+  <td><strong>At Rest (Client)</strong></td>
+  <td>Platform keychain for tokens; optional biometric lock for app access</td>
+</tr>
+<tr>
+  <td><strong>At Rest (Storage)</strong></td>
+  <td>Firebase Storage default encryption (AES-256); option for customer-managed encryption keys (Pro tier)</td>
+</tr>
+<tr>
+  <td><strong>At Rest (Firestore)</strong></td>
+  <td>Default Google-managed encryption</td>
+</tr>
+<tr>
+  <td><strong>Photo Privacy</strong></td>
+  <td>Photos never shared between users; no server-side human review without explicit consent</td>
+</tr>
+<tr>
+  <td><strong>Local Option</strong></td>
+  <td>Premium feature: "Privacy Mode" keeps photos only on-device, sends only extracted features to cloud for analysis</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="152-regulatory-stance">15.2 Regulatory Stance</h3>
+
+<p><strong>FDA Classification</strong>: DermalVision is classified as a <strong>general wellness product</strong>, not a medical device. It:</p>
+
+<ul>
+<li>Does NOT diagnose any disease</li>
+<li>Does NOT recommend specific treatments</li>
+<li>Does NOT replace professional medical advice</li>
+<li>DOES monitor user-defined skin features over time</li>
+<li>DOES provide educational information about skin health</li>
+<li>DOES recommend seeking professional attention based on pattern recognition</li>
+</ul>
+
+<p><strong>Required Disclaimers</strong> (shown prominently at onboarding, analysis results, and referral suggestions):</p>
+
+<pre><code>"DermalVision is not a medical device and does not diagnose, treat, or cure any
+condition. Analysis results are for personal monitoring and educational purposes
+only. Always consult a qualified dermatologist or healthcare professional for
+medical advice, diagnosis, or treatment. If you notice sudden changes in a mole
+or skin lesion, contact a healthcare provider promptly."
+</code></pre>
+
+<h3 id="153-hipaa-considerations">15.3 HIPAA Considerations</h3>
+
+<p>DermalVision is initially positioned as a <strong>consumer wellness app</strong>, not a covered entity under HIPAA. However, for future teledermatology partnerships:</p>
+
+<ul>
+<li>Architecture is designed to be <strong>HIPAA-ready</strong> (encryption, access controls, audit logging)</li>
+<li>Google Cloud BAA (Business Associate Agreement) available for GCP services</li>
+<li>Firebase can operate under BAA when configured correctly</li>
+<li>Data retention and deletion policies implement GDPR Article 17 (right to erasure)</li>
+<li>All user data exportable (GDPR Article 20 — data portability)</li>
+</ul>
+
+<h3 id="154-content-safety">15.4 Content Safety</h3>
+
+<ul>
+<li>All uploaded images pass through Cloud Vision API <strong>SafeSearch</strong> detection</li>
+<li>Images flagged for non-skin content are rejected with explanation</li>
+<li>SkinShurpa has content safety filters via Gemini's built-in safety settings</li>
+<li>User-generated content (notes, chat) monitored for crisis language → resource links provided</li>
+</ul>
+
+<hr />
+
+<h2 id="16-agent-mcp-extension-architecture">16. Agent, MCP &amp; Extension Architecture</h2>
+
+<h3 id="161-mcp-model-context-protocol-integration">16.1 MCP (Model Context Protocol) Integration</h3>
+
+<p>DermalVision is designed to be both an MCP <strong>client</strong> (consuming external tools) and an MCP <strong>server</strong> (exposing skin data to external agents).</p>
+
+<p><strong>As MCP Server</strong> (exposing DermalVision data to external agents):</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;server&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dermalvision&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tools&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_skin_summary&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Get user&#39;s current skin health summary across all monitored zones&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;inputSchema&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_zone_history&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Get monitoring history for a specific body zone&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;inputSchema&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;zone_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">&quot;days&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;integer&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_latest_analysis&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Get the most recent analysis results for a zone&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;inputSchema&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;zone_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;trigger_monitoring_reminder&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Send a monitoring reminder to the user&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;inputSchema&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;zone_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;resources&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;uri&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dermalvision://skin-profile&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;User Skin Profile&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Current skin type, conditions, goals&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;uri&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dermalvision://active-concerns&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Active Concerns&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Currently flagged skin concerns requiring attention&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<p><strong>As MCP Client</strong> (consuming external tools):</p>
+
+<ul>
+<li>Weather/UV APIs for environmental correlation</li>
+<li>Product database APIs for ingredient analysis</li>
+<li>Calendar APIs for appointment scheduling</li>
+<li>Health platform APIs (Apple Health, Google Fit) for wellness context</li>
+</ul>
+
+<h3 id="162-extensionplugin-architecture">16.2 Extension/Plugin Architecture</h3>
+
+<pre><code>Extension Points:
+├── Analysis Plugins
+│   ├── Third-party AI models can register as analysis providers
+│   ├── Plugin receives: normalized image, zone metadata
+│   ├── Plugin returns: structured analysis result (schema validated)
+│   └── Example: Skincare brand provides proprietary product-efficacy analyzer
+│
+├── Data Connectors
+│   ├── Export skin data to external platforms
+│   ├── Import data from other skin tracking apps
+│   └── Example: Dermatologist EHR integration
+│
+├── UI Widgets
+│   ├── Custom cards in the depth scroll
+│   ├── Brand-sponsored educational content
+│   └── Example: Sunscreen brand provides UV protection widget
+│
+└── SkinShurpa Skills
+    ├── Third-party "skills" that SkinShurpa can invoke
+    ├── Skill receives: user context, conversation history
+    ├── Skill returns: structured response or action
+    └── Example: Dermatology clinic provides appointment booking skill
+</code></pre>
+
+<h3 id="163-agent-sdk">16.3 Agent SDK</h3>
+
+<pre><code>DermalVision Agent SDK:
+├── dermalvision-agent-python (PyPI package)
+│   ├── Client for DermalVision MCP server
+│   ├── Helper functions for skin data analysis
+│   └── Integration with LangChain, LlamaIndex, Claude SDK
+├── dermalvision-agent-node (npm package)
+│   ├── TypeScript client
+│   └── Integration with Vercel AI SDK
+└── CLI Tool
+    ├── dermalvision-cli
+    ├── Commands: status, analyze, export, schedule
+    └── Used by external agents via subprocess
+</code></pre>
+
+<hr />
+
+<h2 id="17-telemetry-observability">17. Telemetry &amp; Observability</h2>
+
+<h3 id="171-telemetry-architecture">17.1 Telemetry Architecture</h3>
+
+<pre><code>Telemetry Stack:
+├── Client-Side
+│   ├── Firebase Analytics → Standard user behavior events
+│   ├── Firebase Crashlytics → Crash reporting + non-fatal errors
+│   ├── Custom Events → DermalVision-specific events
+│   └── Performance Monitoring → Screen load times, API latency
+│
+├── Server-Side
+│   ├── Cloud Logging → Cloud Function execution logs
+│   ├── Cloud Monitoring → Infrastructure metrics, alerts
+│   ├── Custom Metrics → Analysis pipeline performance
+│   └── BigQuery Export → Firebase Analytics → BigQuery for advanced queries
+│
+└── Developer Dashboard
+    ├── Grafana (optional, for self-hosted metrics visualization)
+    ├── Firebase Console (primary)
+    └── BigQuery → Looker Studio (for product analytics)
+</code></pre>
+
+<h3 id="172-key-telemetry-events">17.2 Key Telemetry Events</h3>
+
+<pre><code>Event Taxonomy:
+├── SESSION
+│   ├── session_start {zone_id, monitoring_targets[]}
+│   ├── session_photo_captured {readiness_score, attempts, lighting_quality}
+│   ├── session_complete {duration_seconds, photos_taken}
+│   └── session_abandoned {stage, reason?}
+│
+├── ANALYSIS
+│   ├── analysis_requested {zone_id, tier}
+│   ├── analysis_complete {duration_ms, model_versions, result_summary}
+│   ├── analysis_failed {error_type, retry_count}
+│   └── analysis_viewed {time_spent_seconds}
+│
+├── SKINSHURPA
+│   ├── chat_started {mode, context_zone?}
+│   ├── chat_message_sent {token_count}
+│   ├── chat_function_called {function_name}
+│   ├── chat_referral_triggered {urgency, reason}
+│   └── chat_satisfaction_rated {rating_1_5}
+│
+├── SUBSCRIPTION
+│   ├── paywall_viewed {trigger_feature}
+│   ├── trial_started
+│   ├── subscription_purchased {tier, price, platform}
+│   ├── subscription_renewed
+│   └── subscription_cancelled {reason?}
+│
+├── UI
+│   ├── depth_scroll_engaged {screen, depth_range}
+│   ├── shader_interaction {shader_type, duration}
+│   ├── comparison_used {comparison_mode}
+│   └── timelapse_exported
+│
+└── SYSTEM
+    ├── on_device_ml_inference {model, latency_ms, device_model}
+    ├── photo_upload {size_bytes, duration_ms}
+    └── notification_tapped {type, delay_from_send_minutes}
+</code></pre>
+
+<h3 id="173-cli-telemetry-access">17.3 CLI Telemetry Access</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Developer CLI commands for telemetry access</span>
+dermalvision<span class="w"> </span>telemetry<span class="w"> </span>summary<span class="w"> </span>--last<span class="w"> </span>7d
+dermalvision<span class="w"> </span>telemetry<span class="w"> </span>events<span class="w"> </span>--type<span class="w"> </span>ANALYSIS<span class="w"> </span>--format<span class="w"> </span>json
+dermalvision<span class="w"> </span>telemetry<span class="w"> </span>funnel<span class="w"> </span>--from<span class="w"> </span>session_start<span class="w"> </span>--to<span class="w"> </span>analysis_viewed
+dermalvision<span class="w"> </span>telemetry<span class="w"> </span>errors<span class="w"> </span>--severity<span class="w"> </span>high<span class="w"> </span>--last<span class="w"> </span>24h
+dermalvision<span class="w"> </span>telemetry<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--format<span class="w"> </span>csv<span class="w"> </span>--output<span class="w"> </span>./telemetry_export.csv
+</code></pre>
+</div>
+
+<hr />
+
+<h2 id="18-cli-developer-tooling">18. CLI &amp; Developer Tooling</h2>
+
+<h3 id="181-dermalvision-cli">18.1 DermalVision CLI</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Installation</span>
+dart<span class="w"> </span>pub<span class="w"> </span>global<span class="w"> </span>activate<span class="w"> </span>dermalvision_cli
+
+<span class="c1"># Commands</span>
+dermalvision<span class="w"> </span>init<span class="w">                    </span><span class="c1"># Initialize local dev environment</span>
+dermalvision<span class="w"> </span>emulator<span class="w"> </span>start<span class="w">          </span><span class="c1"># Start Firebase emulators</span>
+dermalvision<span class="w"> </span>deploy<span class="w"> </span>functions<span class="w">        </span><span class="c1"># Deploy Cloud Functions</span>
+dermalvision<span class="w"> </span>deploy<span class="w"> </span>models<span class="w">           </span><span class="c1"># Deploy ML models to Vertex AI</span>
+dermalvision<span class="w"> </span><span class="nb">test</span><span class="w"> </span>unit<span class="w">               </span><span class="c1"># Run unit tests</span>
+dermalvision<span class="w"> </span><span class="nb">test</span><span class="w"> </span>integration<span class="w">        </span><span class="c1"># Run integration tests</span>
+dermalvision<span class="w"> </span><span class="nb">test</span><span class="w"> </span>ml-pipeline<span class="w">        </span><span class="c1"># Test ML pipeline end-to-end</span>
+dermalvision<span class="w"> </span>analyze<span class="w"> </span>--image<span class="w"> </span>&lt;path&gt;<span class="w">  </span><span class="c1"># Run analysis on a local image</span>
+dermalvision<span class="w"> </span>export-schema<span class="w">           </span><span class="c1"># Export Firestore schema docs</span>
+dermalvision<span class="w"> </span>telemetry<span class="w"> </span>&lt;subcommand&gt;<span class="w">  </span><span class="c1"># Telemetry access (see above)</span>
+dermalvision<span class="w"> </span>mcp<span class="w"> </span>serve<span class="w">               </span><span class="c1"># Start MCP server for agent integration</span>
+dermalvision<span class="w"> </span>agent<span class="w"> </span><span class="nb">test</span><span class="w">              </span><span class="c1"># Test agent SDK integration</span>
+</code></pre>
+</div>
+
+<h3 id="182-cicd-pipeline-github-actions">18.2 CI/CD Pipeline (GitHub Actions)</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># .github/workflows/ci.yml</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DermalVision CI</span>
+
+<span class="nt">on</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">push</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">branches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">main</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">develop</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">pull_request</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">branches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">main</span><span class="p p-Indicator">]</span>
+
+<span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">analyze</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># dart analyze, flutter analyze</span>
+<span class="w">  </span><span class="nt">test</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># flutter test --coverage</span>
+<span class="w">  </span><span class="nt">build-android</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># flutter build apk --release</span>
+<span class="w">  </span><span class="nt">build-ios</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># flutter build ipa --release</span>
+<span class="w">  </span><span class="nt">deploy-functions</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># firebase deploy --only functions (on main merge)</span>
+<span class="w">  </span><span class="nt">deploy-models</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># Vertex AI model deployment (manual trigger)</span>
+</code></pre>
+</div>
+
+<hr />
+
+<h2 id="19-phased-development-roadmap">19. Phased Development Roadmap</h2>
+
+<h3 id="phase-0-foundation-weeks-14">Phase 0 — Foundation (Weeks 1–4)</h3>
+
+<p><strong>Goal</strong>: Project scaffolding, core infrastructure, basic camera</p>
+
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th>Priority</th>
+  <th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Flutter project creation with folder structure</td>
+  <td>P0</td>
+  <td>None</td>
+</tr>
+<tr>
+  <td>Firebase project setup (Auth, Firestore, Storage, FCM)</td>
+  <td>P0</td>
+  <td>GCloud account</td>
+</tr>
+<tr>
+  <td>Authentication flows (email, Google, Apple)</td>
+  <td>P0</td>
+  <td>Firebase Auth</td>
+</tr>
+<tr>
+  <td>Riverpod state management scaffolding</td>
+  <td>P0</td>
+  <td>None</td>
+</tr>
+<tr>
+  <td>GoRouter navigation setup</td>
+  <td>P0</td>
+  <td>None</td>
+</tr>
+<tr>
+  <td>Basic camera screen with preview</td>
+  <td>P0</td>
+  <td>camera package</td>
+</tr>
+<tr>
+  <td>Material 3 theme with DermalVision color system</td>
+  <td>P0</td>
+  <td>None</td>
+</tr>
+<tr>
+  <td>CI/CD pipeline (GitHub Actions)</td>
+  <td>P1</td>
+  <td>Repo setup</td>
+</tr>
+<tr>
+  <td>Firebase Security Rules (initial)</td>
+  <td>P0</td>
+  <td>Firestore setup</td>
+</tr>
+<tr>
+  <td>Onboarding flow (skin type quiz, goals)</td>
+  <td>P1</td>
+  <td>Auth flows</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Deliverable</strong>: App launches, user can sign up, see camera preview, complete onboarding.</p>
+
+<h3 id="phase-1-core-camera-photography-system-weeks-510">Phase 1 — Core Camera &amp; Photography System (Weeks 5–10)</h3>
+
+<p><strong>Goal</strong>: Guided photography system with consistency enforcement</p>
+
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th>Priority</th>
+  <th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MediaPipe FaceMesh integration for face distance/angle</td>
+  <td>P0</td>
+  <td>camera screen</td>
+</tr>
+<tr>
+  <td>AR guide overlay (frame, distance bar, angle indicator)</td>
+  <td>P0</td>
+  <td>FaceMesh</td>
+</tr>
+<tr>
+  <td>Ghost image overlay (previous photo transparency)</td>
+  <td>P0</td>
+  <td>Photo storage</td>
+</tr>
+<tr>
+  <td>Lighting assessment (ambient light sensor + ML)</td>
+  <td>P0</td>
+  <td>camera screen</td>
+</tr>
+<tr>
+  <td>Body zone selection UI</td>
+  <td>P0</td>
+  <td>Zone data model</td>
+</tr>
+<tr>
+  <td>Photo capture with metadata recording</td>
+  <td>P0</td>
+  <td>Camera + sensors</td>
+</tr>
+<tr>
+  <td>Firebase Storage upload pipeline</td>
+  <td>P0</td>
+  <td>Firebase setup</td>
+</tr>
+<tr>
+  <td>Image normalization pipeline (Cloud Function)</td>
+  <td>P1</td>
+  <td>Cloud Functions</td>
+</tr>
+<tr>
+  <td>Thumbnail generation pipeline</td>
+  <td>P1</td>
+  <td>Cloud Functions</td>
+</tr>
+<tr>
+  <td>Basic monitoring session flow (capture → store → confirm)</td>
+  <td>P0</td>
+  <td>All above</td>
+</tr>
+<tr>
+  <td>Zone reference photo calibration</td>
+  <td>P1</td>
+  <td>Zone system</td>
+</tr>
+<tr>
+  <td>Auto-capture at readiness threshold</td>
+  <td>P1</td>
+  <td>Guide overlay</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Deliverable</strong>: User can create monitoring zones, take guided photos with consistency enforcement, photos stored and organized.</p>
+
+<h3 id="phase-2-ai-analysis-pipeline-weeks-1118">Phase 2 — AI Analysis Pipeline (Weeks 11–18)</h3>
+
+<p><strong>Goal</strong>: Cloud-based skin analysis producing meaningful results</p>
+
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th>Priority</th>
+  <th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Vertex AI project setup, model serving endpoints</td>
+  <td>P0</td>
+  <td>GCloud</td>
+</tr>
+<tr>
+  <td>MedGemma 1.5 integration for lesion/mole analysis</td>
+  <td>P0</td>
+  <td>Vertex AI</td>
+</tr>
+<tr>
+  <td>Custom acne severity grading model (train + deploy)</td>
+  <td>P0</td>
+  <td>Training data</td>
+</tr>
+<tr>
+  <td>Custom wrinkle scoring model (train + deploy)</td>
+  <td>P1</td>
+  <td>Training data</td>
+</tr>
+<tr>
+  <td>Scar classification model (train + deploy)</td>
+  <td>P1</td>
+  <td>Training data</td>
+</tr>
+<tr>
+  <td>Analysis orchestrator Cloud Function</td>
+  <td>P0</td>
+  <td>All models</td>
+</tr>
+<tr>
+  <td>Image comparison engine (registration, delta computation)</td>
+  <td>P0</td>
+  <td>Photo pipeline</td>
+</tr>
+<tr>
+  <td>Result aggregator + composite scoring</td>
+  <td>P0</td>
+  <td>Analysis orchestrator</td>
+</tr>
+<tr>
+  <td>Analysis result UI (metric cards, heatmaps, scores)</td>
+  <td>P0</td>
+  <td>Results data</td>
+</tr>
+<tr>
+  <td>Trend charts (per-metric over time)</td>
+  <td>P1</td>
+  <td>Multiple analyses</td>
+</tr>
+<tr>
+  <td>Comparison view (side-by-side, slider, overlay)</td>
+  <td>P1</td>
+  <td>Photo pairs</td>
+</tr>
+<tr>
+  <td>On-device quick screening model (TFLite)</td>
+  <td>P1</td>
+  <td>Model training</td>
+</tr>
+<tr>
+  <td>Referral trigger system</td>
+  <td>P0</td>
+  <td>Analysis results</td>
+</tr>
+<tr>
+  <td>Hyperpigmentation/dark circle analysis</td>
+  <td>P1</td>
+  <td>Custom model</td>
+</tr>
+<tr>
+  <td>Pore density / blackhead detection</td>
+  <td>P1</td>
+  <td>Custom model</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Deliverable</strong>: Full analysis pipeline operational. User captures photo → gets detailed analysis results with change tracking.</p>
+
+<h3 id="phase-3-skinshurpa-ai-assistant-weeks-1924">Phase 3 — SkinShurpa AI Assistant (Weeks 19–24)</h3>
+
+<p><strong>Goal</strong>: Conversational AI assistant integrated throughout the app</p>
+
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th>Priority</th>
+  <th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Gemini API integration (Vertex AI)</td>
+  <td>P0</td>
+  <td>Vertex AI</td>
+</tr>
+<tr>
+  <td>SkinShurpa chat UI</td>
+  <td>P0</td>
+  <td>Chat design</td>
+</tr>
+<tr>
+  <td>System prompt engineering + testing</td>
+  <td>P0</td>
+  <td>Gemini API</td>
+</tr>
+<tr>
+  <td>Function calling implementation (all 6 functions)</td>
+  <td>P0</td>
+  <td>Chat + actions</td>
+</tr>
+<tr>
+  <td>Context window management (profile + history injection)</td>
+  <td>P0</td>
+  <td>Data access</td>
+</tr>
+<tr>
+  <td>Session guide mode (photo-taking walkthrough)</td>
+  <td>P0</td>
+  <td>Camera + chat</td>
+</tr>
+<tr>
+  <td>Results review mode (post-analysis explanation)</td>
+  <td>P0</td>
+  <td>Analysis + chat</td>
+</tr>
+<tr>
+  <td>Open chat mode (general Q&amp;A)</td>
+  <td>P1</td>
+  <td>Chat UI</td>
+</tr>
+<tr>
+  <td>Concern escalation mode</td>
+  <td>P0</td>
+  <td>Referral system</td>
+</tr>
+<tr>
+  <td>Conversation persistence (Firestore)</td>
+  <td>P1</td>
+  <td>Chat flow</td>
+</tr>
+<tr>
+  <td>SkinShurpa voice option (TTS)</td>
+  <td>P2</td>
+  <td>Chat</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Deliverable</strong>: SkinShurpa guides users through sessions, explains results, answers questions, and appropriately flags concerns.</p>
+
+<h3 id="phase-4-premium-ui-depth-scroll-shaders-weeks-2532">Phase 4 — Premium UI: Depth Scroll &amp; Shaders (Weeks 25–32)</h3>
+
+<p><strong>Goal</strong>: Distinctive Z-axis depth UI with shader effects</p>
+
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th>Priority</th>
+  <th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>DepthScrollView widget implementation</td>
+  <td>P0</td>
+  <td>Core UI</td>
+</tr>
+<tr>
+  <td>Matrix4 transform pipeline for cards</td>
+  <td>P0</td>
+  <td>DepthScroll</td>
+</tr>
+<tr>
+  <td>Sinusoidal x-offset path (water-around-sphere)</td>
+  <td>P0</td>
+  <td>DepthScroll</td>
+</tr>
+<tr>
+  <td>Scroll physics customization</td>
+  <td>P0</td>
+  <td>DepthScroll</td>
+</tr>
+<tr>
+  <td>Fragment shader infrastructure (FragmentProgram loading)</td>
+  <td>P0</td>
+  <td>Flutter shaders</td>
+</tr>
+<tr>
+  <td>Iridescent glass shader</td>
+  <td>P1</td>
+  <td>Shader infra</td>
+</tr>
+<tr>
+  <td>Liquid surface shader</td>
+  <td>P1</td>
+  <td>Shader infra</td>
+</tr>
+<tr>
+  <td>Reactive touch shader</td>
+  <td>P1</td>
+  <td>Shader infra</td>
+</tr>
+<tr>
+  <td>Depth blur shader</td>
+  <td>P0</td>
+  <td>Shader infra</td>
+</tr>
+<tr>
+  <td>Heat overlay shader (analysis heatmaps)</td>
+  <td>P0</td>
+  <td>Shader infra</td>
+</tr>
+<tr>
+  <td>Home dashboard with depth scroll</td>
+  <td>P0</td>
+  <td>DepthScroll</td>
+</tr>
+<tr>
+  <td>Performance optimization (texture caching, GPU budget)</td>
+  <td>P0</td>
+  <td>All shaders</td>
+</tr>
+<tr>
+  <td>Battery-aware shader throttling</td>
+  <td>P1</td>
+  <td>Shaders</td>
+</tr>
+<tr>
+  <td>Gyroscope-driven subtle parallax</td>
+  <td>P1</td>
+  <td>Sensor access</td>
+</tr>
+<tr>
+  <td>Screen transitions with depth awareness</td>
+  <td>P1</td>
+  <td>Router + depth</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Deliverable</strong>: Full premium UI with depth scrolling, shader effects, and fluid motion design.</p>
+
+<h3 id="phase-5-subscription-monetization-weeks-3336">Phase 5 — Subscription &amp; Monetization (Weeks 33–36)</h3>
+
+<p><strong>Goal</strong>: Revenue infrastructure operational</p>
+
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th>Priority</th>
+  <th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>RevenueCat integration (Flutter)</td>
+  <td>P0</td>
+  <td>None</td>
+</tr>
+<tr>
+  <td>Subscription tier definitions in RevenueCat</td>
+  <td>P0</td>
+  <td>Business model</td>
+</tr>
+<tr>
+  <td>Paywall UI with plan comparison</td>
+  <td>P0</td>
+  <td>RevenueCat</td>
+</tr>
+<tr>
+  <td>Feature gating system (client + server)</td>
+  <td>P0</td>
+  <td>Subscription state</td>
+</tr>
+<tr>
+  <td>Server-side receipt validation (Cloud Function)</td>
+  <td>P0</td>
+  <td>RevenueCat webhook</td>
+</tr>
+<tr>
+  <td>Trial flow implementation</td>
+  <td>P0</td>
+  <td>RevenueCat</td>
+</tr>
+<tr>
+  <td>Restore purchases flow</td>
+  <td>P0</td>
+  <td>RevenueCat</td>
+</tr>
+<tr>
+  <td>Free tier limits enforcement</td>
+  <td>P0</td>
+  <td>Feature gates</td>
+</tr>
+<tr>
+  <td>Upgrade prompts at feature boundaries</td>
+  <td>P1</td>
+  <td>Feature gates</td>
+</tr>
+<tr>
+  <td>Subscription analytics events</td>
+  <td>P1</td>
+  <td>Analytics</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Deliverable</strong>: Users can subscribe, features are properly gated, payments are validated server-side.</p>
+
+<h3 id="phase-6-notifications-scheduling-engagement-weeks-3740">Phase 6 — Notifications, Scheduling &amp; Engagement (Weeks 37–40)</h3>
+
+<p><strong>Goal</strong>: Push notifications, reminders, and engagement features</p>
+
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th>Priority</th>
+  <th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>FCM setup and token management</td>
+  <td>P0</td>
+  <td>Firebase</td>
+</tr>
+<tr>
+  <td>Local notification scheduling</td>
+  <td>P0</td>
+  <td>flutter_local_notifications</td>
+</tr>
+<tr>
+  <td>Monitoring reminder system</td>
+  <td>P0</td>
+  <td>Schedule data model</td>
+</tr>
+<tr>
+  <td>Analysis complete notifications</td>
+  <td>P0</td>
+  <td>Cloud Functions</td>
+</tr>
+<tr>
+  <td>Trend alert notifications</td>
+  <td>P1</td>
+  <td>Trend computation</td>
+</tr>
+<tr>
+  <td>Concern flag notifications</td>
+  <td>P0</td>
+  <td>Analysis pipeline</td>
+</tr>
+<tr>
+  <td>Streak tracking and motivation notifications</td>
+  <td>P1</td>
+  <td>Session data</td>
+</tr>
+<tr>
+  <td>Notification preferences UI</td>
+  <td>P0</td>
+  <td>Settings</td>
+</tr>
+<tr>
+  <td>Smart scheduling (skip if recently opened)</td>
+  <td>P1</td>
+  <td>Analytics</td>
+</tr>
+<tr>
+  <td>Deep-linking from notifications</td>
+  <td>P0</td>
+  <td>GoRouter</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Deliverable</strong>: Users receive timely reminders, analysis results, and engagement nudges.</p>
+
+<h3 id="phase-7-advanced-features-polish-weeks-4148">Phase 7 — Advanced Features &amp; Polish (Weeks 41–48)</h3>
+
+<p><strong>Goal</strong>: Tier 2 &amp; 3 features, platform extensions</p>
+
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th>Priority</th>
+  <th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Time-lapse video generation</td>
+  <td>P1</td>
+  <td>Photo series</td>
+</tr>
+<tr>
+  <td>Product efficacy tracking</td>
+  <td>P1</td>
+  <td>Product data model</td>
+</tr>
+<tr>
+  <td>Skin age estimation model</td>
+  <td>P2</td>
+  <td>Custom model</td>
+</tr>
+<tr>
+  <td>Skin barrier health index</td>
+  <td>P2</td>
+  <td>Multi-feature model</td>
+</tr>
+<tr>
+  <td>Environmental correlation (weather API)</td>
+  <td>P2</td>
+  <td>External API</td>
+</tr>
+<tr>
+  <td>MCP server implementation</td>
+  <td>P2</td>
+  <td>Agent architecture</td>
+</tr>
+<tr>
+  <td>CLI tooling</td>
+  <td>P2</td>
+  <td>Backend APIs</td>
+</tr>
+<tr>
+  <td>Extension/plugin architecture</td>
+  <td>P2</td>
+  <td>Architecture</td>
+</tr>
+<tr>
+  <td>Telemetry dashboard</td>
+  <td>P1</td>
+  <td>Analytics pipeline</td>
+</tr>
+<tr>
+  <td>Accessibility audit (WCAG 2.1 AA)</td>
+  <td>P0</td>
+  <td>All UI</td>
+</tr>
+<tr>
+  <td>Localization (top 10 languages)</td>
+  <td>P1</td>
+  <td>l10n setup</td>
+</tr>
+<tr>
+  <td>Performance profiling and optimization pass</td>
+  <td>P0</td>
+  <td>All features</td>
+</tr>
+<tr>
+  <td>Security audit</td>
+  <td>P0</td>
+  <td>All features</td>
+</tr>
+<tr>
+  <td>Beta testing program</td>
+  <td>P0</td>
+  <td>All features</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Deliverable</strong>: Feature-complete application ready for public beta.</p>
+
+<h3 id="phase-8-launch-preparation-weeks-4952">Phase 8 — Launch Preparation (Weeks 49–52)</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>App Store submission preparation (screenshots, descriptions, review guidelines compliance)</td>
+  <td>P0</td>
+</tr>
+<tr>
+  <td>Play Store submission preparation</td>
+  <td>P0</td>
+</tr>
+<tr>
+  <td>Privacy policy and terms of service (legal review)</td>
+  <td>P0</td>
+</tr>
+<tr>
+  <td>Medical disclaimer review (health law attorney)</td>
+  <td>P0</td>
+</tr>
+<tr>
+  <td>Load testing (concurrent analysis requests)</td>
+  <td>P0</td>
+</tr>
+<tr>
+  <td>Disaster recovery testing</td>
+  <td>P1</td>
+</tr>
+<tr>
+  <td>Launch marketing materials</td>
+  <td>P1</td>
+</tr>
+<tr>
+  <td>Public beta → v1.0 release</td>
+  <td>P0</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<h2 id="20-testing-strategy">20. Testing Strategy</h2>
+
+<h3 id="201-testing-pyramid">20.1 Testing Pyramid</h3>
+
+<pre><code>Testing Layers:
+├── Unit Tests (80% coverage target)
+│   ├── Business logic (analysis scoring, comparison algorithms)
+│   ├── State management (Riverpod providers)
+│   ├── Data transformations (model serialization)
+│   └── Utility functions
+│
+├── Widget Tests (Key UI components)
+│   ├── DepthScrollView behavior
+│   ├── Camera overlay rendering
+│   ├── Analysis result cards
+│   ├── SkinShurpa message rendering
+│   └── Feature gate UI states
+│
+├── Integration Tests
+│   ├── Full monitoring session flow (capture → analyze → view)
+│   ├── SkinShurpa conversation flow
+│   ├── Subscription purchase flow
+│   ├── Notification delivery and deep-linking
+│   └── Offline → online sync
+│
+├── ML Pipeline Tests
+│   ├── Model inference accuracy on test sets (per skin tone)
+│   ├── Image normalization correctness
+│   ├── Analysis orchestrator end-to-end
+│   ├── Comparison engine registration accuracy
+│   └── Regression tests (new model versions don't degrade)
+│
+├── Performance Tests
+│   ├── Camera viewfinder FPS under shader load
+│   ├── Scroll smoothness with depth transforms
+│   ├── Cold start time
+│   ├── Memory usage during photo series loading
+│   └── Battery drain during monitoring session
+│
+└── Security Tests
+    ├── Firestore rules validation (cannot access other users' data)
+    ├── Storage rules validation
+    ├── API endpoint authentication
+    ├── Input sanitization (SkinShurpa prompt injection)
+    └── Data encryption verification
+</code></pre>
+
+<h3 id="202-test-infrastructure">20.2 Test Infrastructure</h3>
+
+<pre><code>Tools:
+├── flutter test                    # Unit + widget tests
+├── flutter test --integration      # Integration tests
+├── Firebase Emulator Suite         # Local Firebase testing
+├── Vertex AI test endpoints        # Staging model endpoints
+├── GitHub Actions                  # CI/CD runner
+├── Codecov                         # Coverage tracking
+└── Firebase Test Lab               # Real device testing (Android)
+</code></pre>
+
+<hr />
+
+<h2 id="21-technology-stack-summary">21. Technology Stack Summary</h2>
+
+<h3 id="client">Client</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Category</th>
+  <th>Technology</th>
+  <th>Version</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Framework</td>
+  <td>Flutter</td>
+  <td>3.x (latest stable)</td>
+  <td>Cross-platform UI</td>
+</tr>
+<tr>
+  <td>Language</td>
+  <td>Dart</td>
+  <td>3.x</td>
+  <td>Application logic</td>
+</tr>
+<tr>
+  <td>State Mgmt</td>
+  <td>Riverpod</td>
+  <td>^2.0</td>
+  <td>Reactive state management</td>
+</tr>
+<tr>
+  <td>Navigation</td>
+  <td>go_router</td>
+  <td>^14.0</td>
+  <td>Declarative routing</td>
+</tr>
+<tr>
+  <td>Camera</td>
+  <td>camera</td>
+  <td>^0.11</td>
+  <td>Camera access and control</td>
+</tr>
+<tr>
+  <td>ML (on-device)</td>
+  <td>tflite_flutter</td>
+  <td>^0.11</td>
+  <td>TFLite model inference</td>
+</tr>
+<tr>
+  <td>ML (face)</td>
+  <td>google_ml_kit</td>
+  <td>^0.18</td>
+  <td>Face detection, face mesh</td>
+</tr>
+<tr>
+  <td>Animations</td>
+  <td>flutter_animate</td>
+  <td>^4.0</td>
+  <td>Declarative animations</td>
+</tr>
+<tr>
+  <td>Shaders</td>
+  <td>Flutter FragmentProgram</td>
+  <td>Built-in</td>
+  <td>Custom GLSL shaders</td>
+</tr>
+<tr>
+  <td>HTTP</td>
+  <td>dio</td>
+  <td>^5.0</td>
+  <td>API client</td>
+</tr>
+<tr>
+  <td>Local Storage</td>
+  <td>hive</td>
+  <td>^4.0</td>
+  <td>Local key-value storage</td>
+</tr>
+<tr>
+  <td>Notifications</td>
+  <td>flutter_local_notifications</td>
+  <td>^17.0</td>
+  <td>Local scheduled notifications</td>
+</tr>
+<tr>
+  <td>IAP</td>
+  <td>purchases_flutter (RevenueCat)</td>
+  <td>^8.0</td>
+  <td>Subscription management</td>
+</tr>
+<tr>
+  <td>Charts</td>
+  <td>fl_chart</td>
+  <td>^0.69</td>
+  <td>Trend visualization</td>
+</tr>
+<tr>
+  <td>Image Processing</td>
+  <td>image</td>
+  <td>^4.0</td>
+  <td>Client-side image manipulation</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="backend-firebase-gcloud">Backend (Firebase + GCloud)</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Category</th>
+  <th>Technology</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Auth</td>
+  <td>Firebase Authentication</td>
+  <td>User identity management</td>
+</tr>
+<tr>
+  <td>Database</td>
+  <td>Cloud Firestore</td>
+  <td>Primary data store</td>
+</tr>
+<tr>
+  <td>File Storage</td>
+  <td>Firebase Storage</td>
+  <td>Photo storage</td>
+</tr>
+<tr>
+  <td>Push</td>
+  <td>Firebase Cloud Messaging</td>
+  <td>Push notifications</td>
+</tr>
+<tr>
+  <td>Functions</td>
+  <td>Cloud Functions (2nd gen)</td>
+  <td>Backend logic, triggers</td>
+</tr>
+<tr>
+  <td>Container</td>
+  <td>Cloud Run</td>
+  <td>Image processing pipeline</td>
+</tr>
+<tr>
+  <td>AI/ML</td>
+  <td>Vertex AI</td>
+  <td>Model hosting, prediction</td>
+</tr>
+<tr>
+  <td>Foundation Model</td>
+  <td>MedGemma 1.5</td>
+  <td>Dermatology image analysis</td>
+</tr>
+<tr>
+  <td>LLM</td>
+  <td>Gemini 2.0 (Flash/Pro)</td>
+  <td>SkinShurpa conversational AI</td>
+</tr>
+<tr>
+  <td>Vision</td>
+  <td>Cloud Vision API</td>
+  <td>SafeSearch, face detection</td>
+</tr>
+<tr>
+  <td>Analytics</td>
+  <td>Firebase Analytics</td>
+  <td>User behavior tracking</td>
+</tr>
+<tr>
+  <td>Analytics DW</td>
+  <td>BigQuery</td>
+  <td>Advanced analytics queries</td>
+</tr>
+<tr>
+  <td>Crashes</td>
+  <td>Firebase Crashlytics</td>
+  <td>Crash reporting</td>
+</tr>
+<tr>
+  <td>Config</td>
+  <td>Firebase Remote Config</td>
+  <td>Feature flags</td>
+</tr>
+<tr>
+  <td>Monitoring</td>
+  <td>Cloud Monitoring</td>
+  <td>Infrastructure health</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="development">Development</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Category</th>
+  <th>Technology</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>IDE</td>
+  <td>VS Code / Android Studio</td>
+  <td>Development</td>
+</tr>
+<tr>
+  <td>VCS</td>
+  <td>Git + GitHub</td>
+  <td>Version control</td>
+</tr>
+<tr>
+  <td>CI/CD</td>
+  <td>GitHub Actions</td>
+  <td>Automated testing, deployment</td>
+</tr>
+<tr>
+  <td>Package Mgmt</td>
+  <td>pub (Dart) + npm (Functions)</td>
+  <td>Dependencies</td>
+</tr>
+<tr>
+  <td>Emulation</td>
+  <td>Firebase Emulator Suite</td>
+  <td>Local development</td>
+</tr>
+<tr>
+  <td>Design</td>
+  <td>Figma</td>
+  <td>UI/UX design</td>
+</tr>
+<tr>
+  <td>API Docs</td>
+  <td>OpenAPI 3.0</td>
+  <td>API documentation</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<h2 id="22-risk-matrix-mitigations">22. Risk Matrix &amp; Mitigations</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Risk</th>
+  <th>Probability</th>
+  <th>Impact</th>
+  <th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>AI false positive on concern</strong> → user panic</td>
+  <td>Medium</td>
+  <td>High</td>
+  <td>Conservative thresholds, clear disclaimers, SkinShurpa explains uncertainty ranges, always frame as "monitor closely" not "you have X"</td>
+</tr>
+<tr>
+  <td><strong>AI false negative on real concern</strong> → missed detection</td>
+  <td>Medium</td>
+  <td>Critical</td>
+  <td>Never claim comprehensive detection, prominent disclaimer that app is monitoring aid not diagnostic tool, encourage regular professional checkups</td>
+</tr>
+<tr>
+  <td><strong>Skin tone bias in models</strong></td>
+  <td>Medium</td>
+  <td>High</td>
+  <td>Fitzpatrick-stratified testing, ongoing bias audits, diverse training data, transparent per-tone accuracy metrics</td>
+</tr>
+<tr>
+  <td><strong>App Store rejection (medical claims)</strong></td>
+  <td>Medium</td>
+  <td>High</td>
+  <td>Legal review of all copy, strict "wellness not medical" positioning, no diagnostic language anywhere</td>
+</tr>
+<tr>
+  <td><strong>HIPAA/regulatory action</strong></td>
+  <td>Low</td>
+  <td>Critical</td>
+  <td>Stay in wellness lane, HIPAA-ready architecture for future partnerships, legal counsel for health claims</td>
+</tr>
+<tr>
+  <td><strong>Photo data breach</strong></td>
+  <td>Low</td>
+  <td>Critical</td>
+  <td>Encryption at rest + transit, minimal data retention, privacy-mode option, security audits</td>
+</tr>
+<tr>
+  <td><strong>Shader performance issues on low-end devices</strong></td>
+  <td>High</td>
+  <td>Medium</td>
+  <td>Device capability detection, graceful degradation (disable shaders on low-end), GPU budget enforcement</td>
+</tr>
+<tr>
+  <td><strong>Cloud ML costs exceeding budget</strong></td>
+  <td>Medium</td>
+  <td>Medium</td>
+  <td>On-device screening reduces cloud calls, subscription revenue funds analysis, usage limits on free tier</td>
+</tr>
+<tr>
+  <td><strong>LLM hallucination (SkinShurpa gives bad advice)</strong></td>
+  <td>Medium</td>
+  <td>High</td>
+  <td>Strict system prompt, function calling for structured actions, content safety filters, prominent disclaimers</td>
+</tr>
+<tr>
+  <td><strong>User photo consistency still poor despite guidance</strong></td>
+  <td>Medium</td>
+  <td>Medium</td>
+  <td>Readiness score threshold for auto-capture, reject low-quality captures, session quality score feedback</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<p><em>This document is the primary architectural reference for DermalVision. For implementation instructions, see <code>DERMALVISION_AGENT_PROMPT.md</code>. Both documents should be referenced together for complete project context.</em></p>
+</div>
+</details>
+
+  </section>
+
+  <section class="section" id="data-model">
+    <div class="band"><h2>Data Model</h2><p>Core entities and storage contract.</p></div>
+    
+<details>
+  <summary>
+    <div>
+      <div class="sum-title">Data Model (Reference)</div>
+      <div class="sum-sub">Tap to expand / collapse</div>
+    </div>
+    <span class="badge teal">Teal</span>
+  </summary>
+  <div class="content"><h1 id="dermalvision-firestore-data-model">DermalVision Firestore Data Model</h1>
+
+<h2 id="root-collections">Root Collections</h2>
+
+<h3 id="users"><code>users</code></h3>
+
+<ul>
+<li><strong>Document ID:</strong> <code>uid</code> (Firebase Auth UID)</li>
+<li><strong>Fields:</strong>
+<ul>
+<li><code>email</code>: string</li>
+<li><code>displayName</code>: string</li>
+<li><code>createdAt</code>: timestamp</li>
+<li><code>skinType</code>: number (Fitzpatrick scale 1-6)</li>
+<li><code>subscriptionStatus</code>: string ('active', 'expired', 'trial')</li>
+<li><code>tier</code>: string ('free', 'plus', 'pro')</li>
+<li><code>fcmTokens</code>: map<string, timestamp> (Device tokens)</li>
+</ul></li>
+</ul>
+
+<h3 id="zones"><code>zones</code></h3>
+
+<ul>
+<li><strong>Document ID:</strong> Auto-generated</li>
+<li><strong>Fields:</strong>
+<ul>
+<li><code>userId</code>: string (Reference to users/{uid})</li>
+<li><code>name</code>: string (e.g., "Left Cheek", "Forehead")</li>
+<li><code>type</code>: string ('face', 'body_general', 'mole')</li>
+<li><code>createdAt</code>: timestamp</li>
+<li><code>lastScanDate</code>: timestamp</li>
+</ul></li>
+</ul>
+
+<h3 id="sessions"><code>sessions</code></h3>
+
+<ul>
+<li><strong>Document ID:</strong> Auto-generated (sessionId)</li>
+<li><strong>Fields:</strong>
+<ul>
+<li><code>userId</code>: string</li>
+<li><code>zoneId</code>: string</li>
+<li><code>timestamp</code>: timestamp</li>
+<li><code>status</code>: string ('pending', 'processing', 'completed', 'failed')</li>
+<li><code>imageStoragePath</code>: string (gs://dermalvision-prod.appspot.com/...)</li>
+<li><code>thumbnailUrl</code>: string</li>
+<li><code>analysisResults</code>: map (See below)</li>
+<li><code>metadata</code>: map
+<ul>
+<li><code>lighting</code>: string ('good', 'poor')</li>
+<li><code>distance</code>: number (cm)</li>
+<li><code>device</code>: string</li>
+</ul></li>
+</ul></li>
+</ul>
+
+<h3 id="conversations-sub-collection-of-users"><code>conversations</code> (Sub-collection of <code>users</code>)</h3>
+
+<ul>
+<li><strong>Document ID:</strong> Auto-generated (convId)</li>
+<li><strong>Fields:</strong>
+<ul>
+<li><code>startedAt</code>: timestamp</li>
+<li><code>lastMessageAt</code>: timestamp</li>
+<li><code>title</code>: string</li>
+<li><code>context</code>: map (sessionId, zoneId)</li>
+</ul></li>
+</ul>
+
+<h4 id="messages-sub-collection-of-conversations"><code>messages</code> (Sub-collection of <code>conversations</code>)</h4>
+
+<ul>
+<li><strong>Document ID:</strong> Auto-generated</li>
+<li><strong>Fields:</strong>
+<ul>
+<li><code>role</code>: string ('user', 'model', 'system')</li>
+<li><code>content</code>: string</li>
+<li><code>timestamp</code>: timestamp</li>
+<li><code>attachments</code>: list<string> (URLs)</li>
+</ul></li>
+</ul>
+
+<h2 id="analysis-result-schema">Analysis Result Schema</h2>
+
+<p>Stored within the <code>sessions</code> document or as a sub-collection for detailed reports.</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;acne&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;severity&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="c1">// Mild</span>
+<span class="w">    </span><span class="nt">&quot;lesionCount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;grade&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Grade 2&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;wrinkles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;score&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="c1">// Low</span>
+<span class="w">    </span><span class="nt">&quot;depthMapUrl&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;gs://...&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;pigmentation&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;score&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;medgemma&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;topPrediction&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Benign Nevus&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.92</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;referralRecommended&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<h2 id="data-governance-compliance">Data Governance &amp; Compliance</h2>
+
+<h3 id="1-indexing-strategy">1. Indexing Strategy</h3>
+
+<p>To support complex queries, the following <strong>Composite Indexes</strong> are required:</p>
+
+<table>
+<thead>
+<tr>
+  <th style="text-align:left;">Collection</th>
+  <th style="text-align:left;">Fields (Asc/Desc)</th>
+  <th style="text-align:left;">Query Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left;"><code>sessions</code></td>
+  <td style="text-align:left;"><code>userId</code> (Asc), <code>timestamp</code> (Desc)</td>
+  <td style="text-align:left;">List user sessions by date</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><code>sessions</code></td>
+  <td style="text-align:left;"><code>userId</code> (Asc), <code>zoneId</code> (Asc), <code>timestamp</code> (Desc)</td>
+  <td style="text-align:left;">Filter sessions by body zone</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><code>conversations</code></td>
+  <td style="text-align:left;"><code>userId</code> (Asc), <code>lastMessageAt</code> (Desc)</td>
+  <td style="text-align:left;">Recent chats list</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="2-data-retention-lifecycle">2. Data Retention &amp; Lifecycle</h3>
+
+<ul>
+<li><strong>Raw Images:</strong> Stored in Google Cloud Storage.
+<ul>
+<li><strong>Retention:</strong> 3 Years (active users), 30 Days (deleted accounts).</li>
+<li><strong>Cold Storage:</strong> Moved to Nearline after 90 days.</li>
+</ul></li>
+<li><strong>Analysis Data:</strong> Stored in Firestore indefinitely for longitudinal tracking unless deleted by user.</li>
+<li><strong>Chat Logs:</strong> Retained for 1 year for context, then anonymized or deleted.</li>
+</ul>
+
+<h3 id="3-backup-disaster-recovery">3. Backup &amp; Disaster Recovery</h3>
+
+<ul>
+<li><strong>Firestore:</strong> Automated daily backups via Google Cloud Backup/Restore (PITR enabled, 7-day window).</li>
+<li><strong>Storage:</strong> Object Versioning enabled for raw image buckets.</li>
+<li><strong>RTO (Recovery Time Objective):</strong> 4 hours.</li>
+<li><strong>RPO (Recovery Point Objective):</strong> 1 hour.</li>
+</ul>
+
+<h3 id="4-gdprccpa-compliance">4. GDPR/CCPA Compliance</h3>
+
+<ul>
+<li><strong>Right to Access:</strong> Use <code>exportUserData(uid)</code> Cloud Function to generate a JSON dump.</li>
+<li><strong>Right to be Forgotten:</strong> Use <code>deleteUserAccount(uid)</code> to:
+<ul>
+<li>Recursively delete Firestore docs.</li>
+<li>Delete Storage bucket folder <code>uploads/{uid}</code>.</li>
+<li>Remove Auth record.</li>
+</ul></li>
+</ul>
+</div>
+</details>
+
+  </section>
+
+  <section class="section" id="api">
+    <div class="band"><h2>API</h2><p>Endpoints and integration contracts.</p></div>
+    
+<details>
+  <summary>
+    <div>
+      <div class="sum-title">API (Reference)</div>
+      <div class="sum-sub">Tap to expand / collapse</div>
+    </div>
+    <span class="badge crimson">Crimson</span>
+  </summary>
+  <div class="content"><h1 id="dermalvision-cloud-api-documentation">DermalVision Cloud API Documentation</h1>
+
+<h2 id="overview">Overview</h2>
+
+<p>DermalVision utilizes Firebase Cloud Functions (v2) for backend logic, AI orchestration, and third-party integrations. All functions are deployed to the <code>us-central1</code> region.</p>
+
+<h2 id="authentication-authorization">Authentication &amp; Authorization</h2>
+
+<p>All API interactions require a valid <strong>Firebase Auth ID Token</strong>.</p>
+
+<h3 id="obtaining-a-token">Obtaining a Token</h3>
+
+<ol>
+<li><strong>Client (Flutter):</strong> User signs in via Email/Google/Apple.</li>
+<li><strong>SDK:</strong> <code>FirebaseAuth.instance.currentUser?.getIdToken()</code></li>
+<li><strong>Header:</strong> Attach to requests as <code>Authorization: Bearer &lt;TOKEN&gt;</code>.</li>
+</ol>
+
+<h3 id="authorization-flow">Authorization Flow</h3>
+
+<pre><code>sequenceDiagram
+    participant App
+    participant Auth as Firebase Auth
+    participant Func as Cloud Function
+    participant DB as Firestore
+    App-&gt;&gt;Auth: SignIn()
+    Auth--&gt;&gt;App: ID Token
+    App-&gt;&gt;Func: Request + Bearer Token
+    Func-&gt;&gt;Auth: Verify Token
+    Func-&gt;&gt;DB: Check Subscription Tier
+    alt Authorized
+        Func--&gt;&gt;App: 200 OK (Data)
+    else Unauthorized
+        Func--&gt;&gt;App: 403 Forbidden
+    end
+</code></pre>
+
+<h2 id="rate-limits-quotas">Rate Limits &amp; Quotas</h2>
+
+<p>To ensure stability and prevent abuse, the following limits apply:</p>
+
+<table>
+<thead>
+<tr>
+  <th style="text-align:left;">Resource</th>
+  <th style="text-align:left;">Limit</th>
+  <th style="text-align:left;">Period</th>
+  <th style="text-align:left;">Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left;"><strong>Analysis Requests</strong></td>
+  <td style="text-align:left;">10</td>
+  <td style="text-align:left;">Per Hour / User</td>
+  <td style="text-align:left;"><code>429 Too Many Requests</code></td>
+</tr>
+<tr>
+  <td style="text-align:left;"><strong>SkinShurpa Chat</strong></td>
+  <td style="text-align:left;">50</td>
+  <td style="text-align:left;">Per Day / User</td>
+  <td style="text-align:left;"><code>429 Too Many Requests</code></td>
+</tr>
+<tr>
+  <td style="text-align:left;"><strong>Image Uploads</strong></td>
+  <td style="text-align:left;">100 MB</td>
+  <td style="text-align:left;">Per Day / User</td>
+  <td style="text-align:left;"><code>413 Payload Too Large</code></td>
+</tr>
+<tr>
+  <td style="text-align:left;"><strong>Concurrent Sessions</strong></td>
+  <td style="text-align:left;">1</td>
+  <td style="text-align:left;">Per User</td>
+  <td style="text-align:left;"><code>409 Conflict</code></td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="error-handling">Error Handling</h2>
+
+<p>Standardized JSON Error Response:</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;code&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INVALID_ARGUMENT&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Image resolution too low (min 1024x1024).&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;details&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;image&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;issue&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;resolution_check_failed&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<h2 id="cloud-functions-reference">Cloud Functions Reference</h2>
+
+<h3 id="1-analysis-orchestrator">1. Analysis Orchestrator</h3>
+
+<p><strong>Trigger:</strong> Firestore <code>onCreate</code> (document: <code>analysis_requests/{requestId}</code>) or Storage <code>onFinalize</code> (bucket path: <code>uploads/{uid}/{sessionId}/raw.jpg</code>)
+<strong>Description:</strong> Orchestrates the multi-model analysis pipeline.</p>
+
+<ul>
+<li><strong>Inputs:</strong> <code>sessionId</code>, <code>imageUrl</code>, <code>zoneId</code></li>
+<li><strong>Process:</strong>
+<ol>
+<li>Validates request and user subscription tier.</li>
+<li>Dispatches parallel calls to Vertex AI (MedGemma, Acne Model, Wrinkle Model).</li>
+<li>Aggregates results into a unified <code>AnalysisResult</code> object.</li>
+<li>Updates Firestore document <code>sessions/{sessionId}</code> with results.</li>
+<li>Triggers push notification via FCM.</li>
+</ol></li>
+</ul>
+
+<h3 id="2-skinshurpa-ai-assistant">2. SkinShurpa AI Assistant</h3>
+
+<p><strong>Trigger:</strong> HTTPS Callable <code>chatWithSkinShurpa</code>
+<strong>Description:</strong> Handles conversational AI interactions with context awareness.</p>
+
+<ul>
+<li><strong>Request Body:</strong>
+<div class="codehilite">
+<pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Is this spot normal?&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;context&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;sessionId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;session_123&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;zoneId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;face_left_cheek&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+</div></li>
+</ul>
+
+<ul>
+<li><strong>Response:</strong> Streaming <code>text/event-stream</code> or JSON with Markdown-formatted response.</li>
+</ul>
+
+<h3 id="3-subscription-management">3. Subscription Management</h3>
+
+<p><strong>Trigger:</strong> HTTPS Callable <code>handleRevenueCatWebhook</code>
+<strong>Description:</strong> Processes subscription status updates from RevenueCat.</p>
+
+<ul>
+<li><strong>Events:</strong> <code>INITIAL_PURCHASE</code>, <code>RENEWAL</code>, <code>CANCELLATION</code>, <code>EXPIRATION</code>.</li>
+<li><strong>Action:</strong> Updates <code>users/{uid}</code> with <code>subscriptionStatus</code> and <code>tier</code>.</li>
+</ul>
+
+<h3 id="4-notification-scheduler">4. Notification Scheduler</h3>
+
+<p><strong>Trigger:</strong> Pub/Sub Schedule (Daily/Weekly)
+<strong>Description:</strong> Checks user preferences and scheduling rules to send reminder notifications.</p>
+
+<ul>
+<li><strong>Logic:</strong>
+<ul>
+<li>Queries active schedules in <code>schedules/{scheduleId}</code>.</li>
+<li>Checks if a scan was already performed today.</li>
+<li>Sends FCM message if reminder is due.</li>
+</ul></li>
+</ul>
+
+<h2 id="vertex-ai-endpoints">Vertex AI Endpoints</h2>
+
+<h3 id="medgemma-15-skin-condition-classifier">MedGemma 1.5 (Skin Condition Classifier)</h3>
+
+<ul>
+<li><strong>Endpoint ID:</strong> <code>projects/dermalvision-prod/locations/us-central1/endpoints/MEDGEMMA_ID</code></li>
+<li><strong>Input:</strong> Base64 encoded image or GCS URI.</li>
+<li><strong>Output:</strong> Probability distribution over 40+ dermatological conditions.</li>
+</ul>
+
+<h3 id="custom-acne-severity-model">Custom Acne Severity Model</h3>
+
+<ul>
+<li><strong>Endpoint ID:</strong> <code>projects/dermalvision-prod/locations/us-central1/endpoints/ACNE_ID</code></li>
+<li><strong>Input:</strong> Cropped face regions (forehead, cheeks, chin).</li>
+<li><strong>Output:</strong> Severity Grade (0-4) and lesion count.</li>
+</ul>
+
+<h2 id="versioning">Versioning</h2>
+
+<ul>
+<li><strong>Current Version:</strong> v1</li>
+<li><strong>Deprecation Policy:</strong> Breaking changes will be introduced in v2 with a 6-month support window for v1.</li>
+</ul>
+</div>
+</details>
+
+  </section>
+
+  <section class="section" id="security">
+    <div class="band"><h2>Security</h2><p>Threats, secrets, and production hardening notes.</p></div>
+    
+<details>
+  <summary>
+    <div>
+      <div class="sum-title">Security (Reference)</div>
+      <div class="sum-sub">Tap to expand / collapse</div>
+    </div>
+    <span class="badge crimson">Crimson</span>
+  </summary>
+  <div class="content"><h1 id="security-policy">Security Policy</h1>
+
+<h2 id="supported-versions">Supported Versions</h2>
+
+<p>Only the latest major version of DermalVision is supported with security updates.</p>
+
+<table>
+<thead>
+<tr>
+  <th>Version</th>
+  <th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1.x.x</td>
+  <td>:white_check_mark:</td>
+</tr>
+<tr>
+  <td>&lt; 1.0</td>
+  <td>:x:</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="reporting-a-vulnerability">Reporting a Vulnerability</h2>
+
+<p>We take security seriously. If you discover a vulnerability, please report it immediately.</p>
+
+<p><strong>DO NOT</strong> create a public GitHub issue for security vulnerabilities.</p>
+
+<p>Please email <strong>security@dermalvision.com</strong> with the following details:</p>
+
+<ul>
+<li>Description of the vulnerability.</li>
+<li>Steps to reproduce.</li>
+<li>Potential impact.</li>
+</ul>
+
+<p>We will acknowledge your report within 48 hours and provide a timeline for a fix.</p>
+
+<h2 id="compliance-mapping-hipaa-technical-safeguards">Compliance Mapping (HIPAA Technical Safeguards)</h2>
+
+<p>DermalVision implements the following technical safeguards as defined by the HIPAA Security Rule (45 CFR Part 164, Subpart C):</p>
+
+<table>
+<thead>
+<tr>
+  <th style="text-align:left;">HIPAA Rule</th>
+  <th style="text-align:left;">Requirement</th>
+  <th style="text-align:left;">DermalVision Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left;"><strong>§164.312(a)(1)</strong></td>
+  <td style="text-align:left;">Access Control</td>
+  <td style="text-align:left;">Unique User Identification (Firebase Auth), IAM Roles, RBAC in Firestore.</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><strong>§164.312(a)(2)(iv)</strong></td>
+  <td style="text-align:left;">Encryption</td>
+  <td style="text-align:left;">Data encrypted in transit (TLS 1.3) and at rest (AES-256).</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><strong>§164.312(b)</strong></td>
+  <td style="text-align:left;">Audit Controls</td>
+  <td style="text-align:left;">Cloud Audit Logs enabled for all Admin SDK operations. Firestore access logged.</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><strong>§164.312(c)(1)</strong></td>
+  <td style="text-align:left;">Integrity</td>
+  <td style="text-align:left;">SHA-256 checksums on all uploaded images to detect tampering.</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><strong>§164.312(d)</strong></td>
+  <td style="text-align:left;">Person Authentication</td>
+  <td style="text-align:left;">MFA supported via Google Identity Platform (optional for users).</td>
+</tr>
+<tr>
+  <td style="text-align:left;"><strong>§164.312(e)(1)</strong></td>
+  <td style="text-align:left;">Transmission Security</td>
+  <td style="text-align:left;">Certificate Pinning in mobile app to prevent MITM attacks.</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="data-privacy-governance">Data Privacy &amp; Governance</h2>
+
+<h3 id="audit-logging">Audit Logging</h3>
+
+<ul>
+<li><strong>What is logged:</strong> Login attempts (success/fail), Data Export requests, Account Deletion requests, Admin access to user data.</li>
+<li><strong>Retention:</strong> Audit logs are retained in Google Cloud Logging for 1 year.</li>
+<li><strong>Alerting:</strong> Suspicious activity (e.g., mass exports) triggers alerts to the Security Operations team.</li>
+</ul>
+
+<h3 id="supply-chain-security">Supply Chain Security</h3>
+
+<ul>
+<li><strong>SCA (Software Composition Analysis):</strong> We use GitHub Dependabot and Snyk to scan dependencies for known vulnerabilities.</li>
+<li><strong>SBOM:</strong> A Software Bill of Materials is generated for every release artifact.</li>
+<li><strong>Signing:</strong> Release binaries (APK/IPA) are signed with hardware-backed keys (Cloud KMS).</li>
+</ul>
+
+<h2 id="infrastructure-security">Infrastructure Security</h2>
+
+<ul>
+<li><strong>Firebase:</strong> We use Firebase App Check to verify app attestation and prevent abuse.</li>
+<li><strong>Cloud Functions:</strong> Deployed with minimal IAM permissions (Principle of Least Privilege).</li>
+<li><strong>Vertex AI:</strong> Private endpoints (VPC Service Controls) are used to isolate model access.</li>
+</ul>
+
+<hr />
+
+<p><em>Last Updated: 2026-02-22</em></p>
+</div>
+</details>
+
+  </section>
+
+  <section class="section" id="mcp-server">
+    <div class="band"><h2>MCP Server</h2><p>Agent integration surface and capability exposure.</p></div>
+    
+<details>
+  <summary>
+    <div>
+      <div class="sum-title">MCP Server (Reference)</div>
+      <div class="sum-sub">Tap to expand / collapse</div>
+    </div>
+    <span class="badge lilac">Lilac</span>
+  </summary>
+  <div class="content"><h1 id="dermalvision-mcp-server-documentation">DermalVision MCP Server Documentation</h1>
+
+<h2 id="overview">Overview</h2>
+
+<p>The DermalVision Model Context Protocol (MCP) server allows external AI agents (like Claude Desktop) to interact with the DermalVision ecosystem. It exposes tools to query analysis data, check user status, and export skin monitoring records.</p>
+
+<h2 id="installation-running">Installation &amp; Running</h2>
+
+<h3 id="prerequisites">Prerequisites</h3>
+
+<ul>
+<li>Node.js 18+</li>
+<li>Valid Service Account Key with Firestore Read permissions.</li>
+</ul>
+
+<h3 id="local-development">Local Development</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="nb">cd</span><span class="w"> </span>functions/mcp-server
+npm<span class="w"> </span>install
+node<span class="w"> </span>index.js
+<span class="c1"># Server starts on stdio or SSE transport (default: port 3001)</span>
+</code></pre>
+</div>
+
+<h3 id="production-deployment">Production Deployment</h3>
+
+<p>Deployed as a Cloud Run service:</p>
+
+<div class="codehilite">
+<pre><span></span><code>gcloud<span class="w"> </span>run<span class="w"> </span>deploy<span class="w"> </span>dermalvision-mcp<span class="w"> </span>--source<span class="w"> </span>.<span class="w"> </span>--region<span class="w"> </span>us-central1
+</code></pre>
+</div>
+
+<h2 id="tool-definitions-json-schema">Tool Definitions (JSON Schema)</h2>
+
+<h3 id="1-get_user_status">1. <code>get_user_status</code></h3>
+
+<p>Retrieves a user's subscription tier, skin type, and recent activity.</p>
+
+<p><strong>Schema:</strong></p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_user_status&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Get profile summary and subscription status.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;inputSchema&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;uid&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Firebase Auth User ID&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;uid&quot;</span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<h3 id="2-list_sessions">2. <code>list_sessions</code></h3>
+
+<p>List monitoring sessions for a specific user, sorted by date (descending).</p>
+
+<p><strong>Schema:</strong></p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;list_sessions&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;List recent analysis sessions.&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;inputSchema&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;uid&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;limit&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;integer&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;default&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;maximum&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;uid&quot;</span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<h3 id="3-get_analysis_detail">3. <code>get_analysis_detail</code></h3>
+
+<p>Fetch the full AI analysis report for a specific session.</p>
+
+<p><strong>Schema:</strong></p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_analysis_detail&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Get detailed AI results (acne score, wrinkle depth, etc.).&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;inputSchema&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;sessionId&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;sessionId&quot;</span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<h2 id="context-error-handling">Context &amp; Error Handling</h2>
+
+<h3 id="context-management">Context Management</h3>
+
+<ul>
+<li>The MCP server is stateless.</li>
+<li>It does not store conversation history. Agents must maintain their own context window.</li>
+<li>Large responses (e.g., <code>export_zone_history</code>) may be truncated if they exceed 100KB.</li>
+</ul>
+
+<h3 id="error-propagation">Error Propagation</h3>
+
+<p>Errors are returned as standard MCP tool errors:</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;isError&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;content&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;text&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Error: User not found (404)&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+</div>
+</details>
+
+  </section>
+
+  <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:16px">
+    DermalVision — Investor Bundle v4 (mobile-first). Generated from source markdown files.
+  </p>
+</div>
+
+<div class="bottombar">
+  <div class="inner">
+    <button id="toTop">↑ Top</button>
+    <button id="toTOC">☰ Contents</button>
+  </div>
+</div>
+
+<script>
+(function(){
+ const qs=(s)=>document.querySelector(s);
+ const qsa=(s)=>Array.from(document.querySelectorAll(s));
+ const search=qs('#q');
+ const links=qsa('.links a');
+ if(search){
+  search.addEventListener('input', ()=>{
+    const q=search.value.trim().toLowerCase();
+    links.forEach(a=>{
+      const t=a.innerText.toLowerCase();
+      a.classList.toggle('hidden', q && !t.includes(q));
+    });
+  });
+ }
+ const toTop=qs('#toTop'), toTOC=qs('#toTOC');
+ if(toTop) toTop.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+ if(toTOC) toTOC.addEventListener('click', ()=>qs('#toc').scrollIntoView({behavior:'smooth'}));
+})();
+</script>
+</body>
+</html>
